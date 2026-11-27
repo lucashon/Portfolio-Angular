@@ -11,5 +11,6 @@ import { Projects } from '../../components/projects/projects';
   styleUrl: './home.css',
 })
 export class Home {
+  public year = new Date().getFullYear();
 
 }

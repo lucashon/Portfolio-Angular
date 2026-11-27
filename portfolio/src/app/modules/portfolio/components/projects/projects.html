@@ -1,15 +1,56 @@
-<div class="container">
-  <h2>Projetos desenvolvidos</h2>
-
-  @for (item of arrayProjects(); track item) {
-    <ul>
-    <li>
-      <button>
-          <img [src]="item.src" [alt]="item.alt"
-        [attr.width]="item.width" [attr.height]="item.height">
+<div class="container reveal">
+  <div class="carousel-head">
+    <h2 class="section-title">Projetos desenvolvidos</h2>
+    <div class="carousel-controls">
+      <button type="button" aria-label="Projetos anteriores" [disabled]="c.atStart()" (click)="c.move(-1)">
+        <span class="material-icons">chevron_left</span>
       </button>
-    </li>
-  </ul>
-  }
+      <button type="button" aria-label="Próximos projetos" [disabled]="c.atEnd()" (click)="c.move(1)">
+        <span class="material-icons">chevron_right</span>
+      </button>
+    </div>
+  </div>
 
+  <ul class="carousel-track" appCarousel #c="carousel" aria-label="Projetos">
+    @for (item of arrayProjects(); track item.title) {
+      <li (pointermove)="spotlight($event)">
+        <figure class="cover">
+          @if (item.cover) {
+            <img [src]="item.cover" [alt]="'Tela do projeto ' + item.title" width="800" height="500" loading="lazy">
+          } @else {
+            <!-- capa feita em CSS enquanto o projeto não tem print -->
+            <div class="placeholder">
+              <img [src]="devicon(item.tech)" alt="" width="56" height="56" loading="lazy">
+              <code>lucashon/{{ item.repo }}</code>
+            </div>
+          }
+          <span class="context">{{ item.context }}</span>
+        </figure>
+
+        <div class="body">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+
+          <div class="tags">
+            @for (tag of item.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="links">
+            <a [href]="github(item.repo)" target="_blank" rel="noopener">Repositório <span class="arrow">→</span></a>
+            @if (item.demo) {
+              <a [href]="item.demo" target="_blank" rel="noopener">Ver online <span class="arrow">→</span></a>
+            }
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="carousel-progress"><span [style.left.%]="c.thumbLeft()" [style.width.%]="c.thumbWidth()"></span></div>
+
+  <a class="btn btn-ghost more" href="https://github.com/lucashon?tab=repositories" target="_blank" rel="noopener">
+    Ver todos no GitHub
+  </a>
 </div>

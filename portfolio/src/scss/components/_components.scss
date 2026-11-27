@@ -1,35 +1,84 @@
-.btn{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    transition: 0.5s;
-    cursor: pointer;
-    
-    &.btn-primary, &.btn-secondary{
-        padding: 10px;
-        font-size: 16px;
-        border-radius: 7px;
-    }
-    &.btn-primary{
-        
-        color: var(--black-010);
-        border: none;
-        background-color: var(--primary);
-        &:hover{
-            background-color: var(--primary-010);
-            color: var(--white);
-        }
-    }
+.btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: 0.4s var(--ease);
+  cursor: pointer;
 
-    &.btn-secondary{
-        
-        color: var(--white);
-        border: none;
-        background-color: var(--secondary);
-        &:hover{
-            background-color: var(--secondary-010);
-            color: var(--white);
-        }
+  &.btn-primary,
+  &.btn-secondary {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 7px;
+  }
+
+  /* faixa de brilho que atravessa o botão no hover */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35), transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    &::after {
+      transform: translateX(120%);
     }
+  }
+
+  &.btn-primary {
+    color: var(--black-010);
+    border: none;
+    background-color: var(--primary);
+
+    &:hover {
+      background-color: var(--primary-010);
+      box-shadow: 0 8px 24px -6px var(--primary-glow);
+    }
+  }
+
+  &.btn-secondary {
+    color: var(--withe);
+    border: none;
+    background-color: var(--secondary);
+
+    &:hover {
+      background-color: var(--secondary-010);
+      box-shadow: 0 8px 24px -6px var(--secondary-glow);
+    }
+  }
+
+  &.btn-ghost {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 7px;
+    color: var(--withe);
+    border: 1px solid var(--line);
+    background: transparent;
+
+    &:hover {
+      border-color: var(--withe);
+      box-shadow: 0 8px 24px -10px rgba(255, 255, 255, 0.4);
+    }
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--primary-010);
+  background: var(--primary-soft);
+  border-radius: 4px;
 }

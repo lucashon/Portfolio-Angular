@@ -1,12 +1,23 @@
-<div class="container">
-  <h2>Conhecimentos</h2>
-  <ul>
-    @for (item of arrayKnowledge(); track item) {
-    <li>
-      <img [src]="item.src" [alt]="item.alt"
-      loading="lazy">
-    </li>
-    }
+<div class="container reveal">
+  <div class="carousel-head">
+    <h2 class="section-title">Conhecimentos</h2>
+    <div class="carousel-controls">
+      <button type="button" aria-label="Anterior" [disabled]="c.atStart()" (click)="c.move(-1)">
+        <span class="material-icons">chevron_left</span>
+      </button>
+      <button type="button" aria-label="Próximo" [disabled]="c.atEnd()" (click)="c.move(1)">
+        <span class="material-icons">chevron_right</span>
+      </button>
+    </div>
+  </div>
 
+  <ul class="carousel-track" appCarousel #c="carousel" aria-label="Tecnologias que conheço">
+    @for (item of arrayKnowledge(); track item.alt) {
+      <li [attr.data-name]="item.alt">
+        <img [src]="item.src" [alt]="item.alt" width="40" height="40" loading="lazy">
+      </li>
+    }
   </ul>
+
+  <div class="carousel-progress"><span [style.left.%]="c.thumbLeft()" [style.width.%]="c.thumbWidth()"></span></div>
 </div>

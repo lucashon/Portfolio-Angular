@@ -1,13 +1,28 @@
-<div class="container">
-  <h2>Últimas Experiencias</h2>
-  @for (item of arrayExperiences(); track item) {
-    <details>
-    <summary>
-      <p>
-        <strong>{{item.summer.strong}}</strong>
-         {{item.summer.p}} </p>
-    </summary>
-    <article [innerHTML]='item.text'> </article>
-  </details>
-  }
+<div class="container reveal">
+  <div class="columns">
+    <div>
+      <h2 class="section-title">Experiência</h2>
+      <ng-container *ngTemplateOutlet="timeline; context: { $implicit: arrayExperiences() }"></ng-container>
+    </div>
+
+    <div>
+      <h2 class="section-title">Formação</h2>
+      <ng-container *ngTemplateOutlet="timeline; context: { $implicit: arrayEducation() }"></ng-container>
+    </div>
+  </div>
 </div>
+
+<ng-template #timeline let-items>
+  @for (item of items; track item.title) {
+    <details [open]="item.open">
+      <summary>
+        <p>
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.place }}</span>
+        </p>
+        <time>{{ item.period }}</time>
+      </summary>
+      <article [innerHTML]="item.text"></article>
+    </details>
+  }
+</ng-template>

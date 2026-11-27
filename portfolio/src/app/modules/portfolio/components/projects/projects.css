@@ -1,0 +1,205 @@
+ul {
+  --per-view: 3;
+}
+
+li {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--black-020);
+  overflow: hidden;
+  isolation: isolate;
+  transition: 0.4s var(--ease);
+
+  /* brilho que segue o cursor */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(260px circle at var(--x) var(--y), var(--primary-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  /* borda que acende perto do cursor */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(180px circle at var(--x) var(--y), var(--primary), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -24px var(--primary-glow);
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+
+    .cover > img,
+    .placeholder img {
+      transform: scale(1.06);
+    }
+
+    a .arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* ---------- capa ---------- */
+.cover {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--black-010);
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s var(--ease);
+  }
+
+  /* escurece a base da imagem para o selo ficar legível */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(16, 16, 26, 0.55), transparent 45%);
+    pointer-events: none;
+  }
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 45%, var(--primary-soft), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--black-010);
+
+  img {
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+    transition: transform 0.6s var(--ease);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--grey);
+  }
+}
+
+.context {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--withe);
+  background: rgba(16, 16, 26, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- conteúdo ---------- */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 22px 22px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+p {
+  flex: 1;
+  color: #c2c2c8;
+  font-size: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 18px;
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+a {
+  position: relative;
+  z-index: 3;
+  font-weight: 500;
+  color: var(--primary);
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:hover {
+    text-shadow: 0 0 14px var(--primary-glow);
+  }
+}
+
+.more {
+  width: 250px;
+  margin: 28px auto 0;
+  color: var(--withe);
+}
+
+@media (max-width: 1000px) {
+  ul {
+    --per-view: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  /* um card e um pedacinho do próximo, para mostrar que dá para arrastar */
+  ul {
+    --per-view: 1.15;
+    --gap: 14px;
+  }
+
+  .more {
+    width: 100%;
+  }
+}

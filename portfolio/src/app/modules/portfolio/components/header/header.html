@@ -1,50 +1,49 @@
 <header>
-  <img src="assets/perfil.png " alt="perfil" width="130px" height="130px" loading="eager">
+  <div class="container hero">
+    <div class="photo">
+      <img [src]="avatar()" (error)="onAvatarError()" alt="Foto de Lucas Honório" width="300" height="340" loading="eager">
+    </div>
 
-  <h1>Lucas </h1>
+    <div class="info">
+      <span class="hello">&gt; olá, eu sou</span>
+      <h1>Lucas Honório</h1>
+      <p class="role">Desenvolvedor Full Stack</p>
+      <p class="stack">Angular <b>·</b> React <b>·</b> Node.js <b>·</b> NestJS <b>·</b> .NET</p>
+      <p class="location">
+        <span class="status"><i></i> Desenvolvedor @ SENAI</span>
+        <span class="material-icons">place</span> Maceió, Alagoas
+      </p>
 
-</header>
+      <p class="bio">
+        Cursando o 4º período de Sistemas de Informação no <strong>IFAL</strong> e
+        técnico em Informática para Internet pelo <strong>SESI SENAI</strong>.
+        Comecei como estagiário e hoje construo aplicações completas, do banco de dados à interface,
+        com um carinho especial por projetos de acessibilidade e impacto social.
+      </p>
 
-<aside>
-  <div class="container">
-    <p>Full-Stack JavaScript | Angular | Node.Js | Nest.Js</p>
-    <p>MAceió, Alagoas, Brasil</p>
-    <p>Estou na área de software a 2 anos.</p>
+      <nav>
+        <!-- TODO: colocar o PDF do currículo em public/cv.pdf -->
+        <a href="cv.pdf" target="_blank" class="btn btn-primary">
+          <span class="material-icons">download</span> Download CV
+        </a>
+        <a href="https://www.linkedin.com/in/lucas-honorio-40a624295/" target="_blank" rel="noopener" class="btn btn-secondary">
+          LinkedIn
+        </a>
+      </nav>
 
-    <nav>
-      <ul>
-        <li>
-          <a href="#" target="_blank" class="btn btn-primary"> Dowload Cv</a>
-        </li>
-        <li>
-          <a href="#" target="_blank" class="btn btn-secondary"> LinkedIn </a>
-        </li>
-
+      <ul class="contacts">
+        @for (item of contacts; track item.label) {
+          <li>
+            <a [href]="item.href" target="_blank" rel="noopener" [attr.aria-label]="item.label + ': ' + item.value">
+              <span class="icon" [style.--icon]="'url(' + item.icon + ')'"></span>
+              <span class="text">
+                <strong>{{ item.label }}</strong>
+                <span>{{ item.value }}</span>
+              </span>
+            </a>
+          </li>
+        }
       </ul>
-    </nav>
-
-    <section>
-      <figure>
-        <img src="../../assets/perfil.png" alt="Icone para contato wpp" width="22px" height="22px">
-        <figcaption>
-          <a href="#">
-            <strong>Mensagem para:</strong>
-            <p>wpp: xxxx</p>
-          </a>
-        </figcaption>
-      </figure>
-
-      <figure>
-        <img src="assets/perfil.png" alt="Icone para contato e-mail" width="22px" height="22px">
-        <figcaption>
-          <a href="#">
-            <strong>Mensagem para:</strong>
-            <p>wemail: xxx</p>
-          </a>
-        </figcaption>
-      </figure>
-
-    </section>
-
+    </div>
   </div>
-</aside>
+</header>

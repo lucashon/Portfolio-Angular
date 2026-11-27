@@ -1,31 +1,108 @@
-html,body{
+html,
+body {
   height: 100%;
 }
 
-body{
-  margin: 0;
-  font-family: roboto, 'hevetica neue', sans-serif;
-  background: var(--black);
+html {
+  scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--black);
+  /* leve brilho verde no fundo, sem exagero */
+  background-image:
+    radial-gradient(600px circle at 50% 0%, var(--primary-soft), transparent 70%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
 
-h1, h2, h3{
+::selection {
+  background: var(--primary);
+  color: var(--black);
+}
+
+h1,
+h2,
+h3 {
   font-size: 22px;
 }
 
-h1, h2, h3, a{
-  color:var(--withe);
+h1,
+h2,
+h3,
+a {
+  color: var(--withe);
   text-decoration: none;
 }
 
-p{
+p {
   color: var(--withe);
   font-size: 16px;
-  margin: 10px, 0;
+  margin: 10px 0;
+  line-height: 1.6;
 }
 
-ul{
+ul {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+/* titulo das seções com o "//" de comentário, toque de dev */
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 60px 0 24px;
+
+  &::before {
+    content: '//';
+    font-family: var(--font-mono);
+    color: var(--primary);
+    text-shadow: 0 0 12px var(--primary-glow);
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* revelar ao rolar (só nos navegadores que suportam) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

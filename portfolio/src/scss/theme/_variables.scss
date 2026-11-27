@@ -1,15 +1,21 @@
-    :root{
-        --primary: #15B255;
-        --primary-010: rgb(137, 213, 171);
+:root {
+  --primary: #15B255;
+  --primary-010: rgb(137, 213, 171);
+  --primary-glow: rgba(21, 178, 85, 0.45);
+  --primary-soft: rgba(21, 178, 85, 0.12);
 
-        --secondary: #0A66C2; 
-        --secondary-010: rgb(1, 57, 109);
+  --secondary: #0A66C2;
+  --secondary-010: rgb(1, 57, 109);
+  --secondary-glow: rgba(10, 102, 194, 0.5);
 
-        --withe: #fff;
-        --black : #10101a;
-        --black-010 : #2c2c38;
+  --withe: #fff;
+  --black: #10101a;
+  --black-010: #2c2c38;
+  --black-020: #181824;
 
-        --grey: #9b9ba0;
+  --grey: #9b9ba0;
+  --line: rgba(255, 255, 255, 0.12);
 
-        
-    }
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
