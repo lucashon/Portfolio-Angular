@@ -1,46 +1,67 @@
 <div class="container reveal">
-  <div class="carousel-head">
-    <h2 class="section-title">Projetos desenvolvidos</h2>
-    <div class="carousel-controls">
-      <button type="button" aria-label="Projetos anteriores" [disabled]="c.atStart()" (click)="c.move(-1)">
-        <span class="material-icons">chevron_left</span>
-      </button>
-      <button type="button" aria-label="Próximos projetos" [disabled]="c.atEnd()" (click)="c.move(1)">
-        <span class="material-icons">chevron_right</span>
-      </button>
+  <div class="head">
+    <div>
+      <p class="kicker"><b>03</b> projetos</p>
+      <h2 class="section-title">Projetos desenvolvidos</h2>
     </div>
+    <p class="hint">Clique em um projeto para ver a ficha técnica.</p>
   </div>
 
-  <ul class="carousel-track" appCarousel #c="carousel" aria-label="Projetos">
-    @for (item of arrayProjects(); track item.title) {
-      <li (pointermove)="spotlight($event)">
+  <div class="filters" role="group" aria-label="Filtrar projetos por categoria">
+    @for (cat of categories(); track cat.name) {
+      <button type="button" [attr.aria-pressed]="filter() === cat.name" [class.on]="filter() === cat.name"
+        (click)="setFilter(cat.name)">
+        {{ cat.name }} <span>{{ cat.count }}</span>
+      </button>
+    }
+  </div>
+
+  <ul class="grid">
+    @for (item of visible(); track item.title; let i = $index) {
+      <li class="card" (pointermove)="spot($event)" [style.--i]="i % 6">
         <figure class="cover">
           @if (item.cover) {
             <img [src]="item.cover" [alt]="'Tela do projeto ' + item.title" width="800" height="500" loading="lazy">
           } @else {
-            <!-- capa feita em CSS enquanto o projeto não tem print -->
-            <div class="placeholder">
-              <img [src]="devicon(item.tech)" alt="" width="56" height="56" loading="lazy">
-              <code>lucashon/{{ item.repo }}</code>
+            <!-- capa gráfica para projetos sem interface -->
+            <div class="graphic">
+              <img [src]="icon(item.tech)" alt="" width="56" height="56" loading="lazy">
+              <code>~/{{ item.repo }}</code>
             </div>
           }
-          <span class="context">{{ item.context }}</span>
         </figure>
 
         <div class="body">
+          <div class="meta">
+            <span class="context">
+              <img [src]="icon(item.tech)" alt="" width="16" height="16" loading="lazy">
+              {{ item.context }}
+            </span>
+            @if (item.year) { <span class="year">{{ item.year }}</span> }
+          </div>
+
           <h3>{{ item.title }}</h3>
           <p>{{ item.description }}</p>
 
-          <div class="tags">
-            @for (tag of item.tags; track tag) {
-              <span class="tag">{{ tag }}</span>
+          <ul class="tags" aria-label="Tecnologias principais">
+            @for (tag of item.tags.slice(0, visibleTags); track tag) {
+              <li>{{ tag }}</li>
             }
-          </div>
+            @if (item.tags.length > visibleTags) {
+              <li class="more-tags">+{{ item.tags.length - visibleTags }}</li>
+            }
+          </ul>
 
           <div class="links">
-            <a [href]="github(item.repo)" target="_blank" rel="noopener">Repositório <span class="arrow">→</span></a>
+            <!-- o ::after deste botão cobre o card inteiro -->
+            <button type="button" class="open" (click)="open(item)">
+              Especificações <span aria-hidden="true">→</span>
+            </button>
+            <a [href]="github(item.repo)" target="_blank" rel="noopener" [attr.aria-label]="'Repositório de ' + item.title">
+              <span class="btn-icon" aria-hidden="true" style="--icon: url(assets/icons/github.svg)"></span>
+            </a>
             @if (item.demo) {
-              <a [href]="item.demo" target="_blank" rel="noopener">Ver online <span class="arrow">→</span></a>
+              <a [href]="item.demo" target="_blank" rel="noopener" class="demo">online <span aria-hidden="true">↗</span></a>
             }
           </div>
         </div>
@@ -48,9 +69,24 @@
     }
   </ul>
 
-  <div class="carousel-progress"><span [style.left.%]="c.thumbLeft()" [style.width.%]="c.thumbWidth()"></span></div>
-
-  <a class="btn btn-ghost more" href="https://github.com/lucashon?tab=repositories" target="_blank" rel="noopener">
-    Ver todos no GitHub
-  </a>
+  <div class="footer">
+    @if (hidden() > 0) {
+      <button type="button" class="btn btn-secondary" (click)="expanded.set(true)">
+        Mostrar mais {{ hidden() }}
+      </button>
+    }
+    <a class="btn btn-ghost" href="https://github.com/lucashon?tab=repositories" target="_blank" rel="noopener">
+      <span class="btn-icon" aria-hidden="true" style="--icon: url(assets/icons/github.svg)"></span>
+      Ver todos no GitHub
+    </a>
+  </div>
 </div>
+
+@if (selectedProject(); as project) {
+  <app-project-detail
+    [project]="project"
+    [position]="(selected() ?? 0) + 1"
+    [total]="filtered().length"
+    (closed)="selected.set(null)"
+    (navigate)="step($event)" />
+}

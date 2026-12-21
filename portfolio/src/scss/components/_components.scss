@@ -1,84 +1,67 @@
 .btn {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  overflow: hidden;
-  transition: 0.4s var(--ease);
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
   cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    color 0.25s var(--ease);
 
-  &.btn-primary,
-  &.btn-secondary {
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 500;
-    border-radius: 7px;
+  .material-icons {
+    font-size: 19px;
   }
 
-  /* faixa de brilho que atravessa o botão no hover */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35), transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.7s var(--ease);
-  }
-
-  &:hover {
-    transform: translateY(-2px);
-
-    &::after {
-      transform: translateX(120%);
-    }
-  }
-
+  /* ação principal: a única com verde cheio */
   &.btn-primary {
-    color: var(--black-010);
-    border: none;
+    color: #08130c;
     background-color: var(--primary);
+    border: 1px solid var(--primary);
 
     &:hover {
-      background-color: var(--primary-010);
-      box-shadow: 0 8px 24px -6px var(--primary-glow);
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
   }
 
-  &.btn-secondary {
-    color: var(--withe);
-    border: none;
-    background-color: var(--secondary);
-
-    &:hover {
-      background-color: var(--secondary-010);
-      box-shadow: 0 8px 24px -6px var(--secondary-glow);
-    }
-  }
-
+  /* ações secundárias: contorno neutro que acende em verde no hover */
+  &.btn-secondary,
   &.btn-ghost {
-    padding: 12px;
-    font-size: 16px;
-    font-weight: 500;
-    border-radius: 7px;
-    color: var(--withe);
-    border: 1px solid var(--line);
+    color: var(--text-1);
     background: transparent;
+    border: 1px solid var(--line-strong);
+    transition:
+      background-color 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      box-shadow 0.3s var(--ease);
 
     &:hover {
-      border-color: var(--withe);
-      box-shadow: 0 8px 24px -10px rgba(255, 255, 255, 0.4);
+      background-color: rgba(21, 178, 85, 0.07);
+      border-color: rgba(21, 178, 85, 0.7);
+      box-shadow:
+        0 0 0 3px rgba(21, 178, 85, 0.08),
+        0 8px 24px -10px rgba(21, 178, 85, 0.55);
+
+      .btn-icon {
+        background-color: var(--primary);
+      }
     }
   }
-}
 
-.tag {
-  display: inline-block;
-  padding: 3px 9px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--primary-010);
-  background: var(--primary-soft);
-  border-radius: 4px;
+  /* ícone de marca pintado pela máscara (herda a cor do estado) */
+  .btn-icon {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    background-color: var(--text-2);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    transition: background-color 0.25s var(--ease);
+  }
 }

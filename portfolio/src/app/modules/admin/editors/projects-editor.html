@@ -1,0 +1,90 @@
+<div class="layout">
+  <!-- lista -->
+  <aside class="list">
+    <button type="button" class="btn btn-primary btn-sm new" (click)="add()">+ novo projeto</button>
+
+    <ol>
+      @for (p of draft; track $index; let i = $index, first = $first, last = $last) {
+        <li [class.on]="selected() === i">
+          <button type="button" class="pick" (click)="selected.set(i)">
+            @if (p.cover) {
+              <img [src]="p.cover" alt="" />
+            } @else {
+              <span class="ph"><img [src]="icon(p.tech)" alt="" /></span>
+            }
+            <span class="txt">
+              <b>{{ p.title || 'Sem título' }}</b>
+              <small>{{ p.context }}</small>
+            </span>
+          </button>
+          <span class="tools">
+            <button type="button" class="adm-icon-btn" [disabled]="first" (click)="reorder(i, -1)" aria-label="Subir"><span class="material-icons">arrow_upward</span></button>
+            <button type="button" class="adm-icon-btn" [disabled]="last" (click)="reorder(i, 1)" aria-label="Descer"><span class="material-icons">arrow_downward</span></button>
+          </span>
+        </li>
+      }
+    </ol>
+  </aside>
+
+  <!-- formulário do projeto selecionado -->
+  @if (current; as p) {
+    <section class="form">
+      <div class="adm-card adm-grid">
+        <label class="adm-field"><span>título</span>
+          <input class="adm-input" [(ngModel)]="p.title" /></label>
+
+        <label class="adm-field"><span>categoria (vira filtro no site)</span>
+          <input class="adm-input" [(ngModel)]="p.context" list="adm-categories" /></label>
+        <datalist id="adm-categories">
+          @for (c of categories; track c) { <option [value]="c"></option> }
+        </datalist>
+
+        <label class="adm-field"><span>repositório no GitHub (só o nome)</span>
+          <input class="adm-input" [(ngModel)]="p.repo" placeholder="meu-projeto" /></label>
+
+        <label class="adm-field"><span>link online (opcional)</span>
+          <input class="adm-input" [ngModel]="p.demo ?? ''" (ngModelChange)="setOptional(p, 'demo', $event)" placeholder="https://…" /></label>
+
+        <label class="adm-field"><span>ano</span>
+          <input class="adm-input" [ngModel]="p.year ?? ''" (ngModelChange)="setOptional(p, 'year', $event)" placeholder="2025" /></label>
+
+        <label class="adm-field"><span>status</span>
+          <input class="adm-input" [ngModel]="p.status ?? ''" (ngModelChange)="setOptional(p, 'status', $event)" list="adm-status" placeholder="Concluído" /></label>
+        <datalist id="adm-status">
+          <option value="Concluído"></option>
+          <option value="Em desenvolvimento"></option>
+          <option value="Em produção"></option>
+        </datalist>
+
+        <adm-upload-field class="full" label="capa (print 16:10, ideal 800×500)" folder="projects"
+          [value]="p.cover ?? ''" (valueChange)="setOptional(p, 'cover', $event)" />
+
+        <adm-upload-field class="full" label="ícone da tecnologia principal" folder="icons"
+          placeholder="java/java-original.svg" [(value)]="p.tech" />
+
+        <label class="adm-field full"><span>descrição</span>
+          <textarea class="adm-input" rows="4" [(ngModel)]="p.description"></textarea></label>
+
+        <label class="adm-field full"><span>tecnologias (separadas por vírgula; as 4 primeiras aparecem no card)</span>
+          <textarea class="adm-input" rows="2" [ngModel]="tagsText(p)" [ngModelOptions]="{ updateOn: 'blur' }"
+            (ngModelChange)="setTags(p, $event)"></textarea></label>
+
+        <label class="adm-field"><span>ficha técnica (uma por linha: Rótulo: valor)</span>
+          <textarea class="adm-input mono" rows="6" [ngModel]="specsText(p)" [ngModelOptions]="{ updateOn: 'blur' }"
+            (ngModelChange)="setSpecs(p, $event)" placeholder="Arquitetura: MVC&#10;Banco: PostgreSQL&#10;Testes: 35 com JUnit"></textarea></label>
+
+        <label class="adm-field"><span>destaques (um por linha)</span>
+          <textarea class="adm-input" rows="6" [ngModel]="linesText(p.highlights)" [ngModelOptions]="{ updateOn: 'blur' }"
+            (ngModelChange)="setHighlights(p, $event)"></textarea></label>
+      </div>
+
+      <button type="button" class="btn btn-ghost btn-sm danger" (click)="remove(selected())">
+        <span class="material-icons" aria-hidden="true">delete</span> remover projeto
+      </button>
+    </section>
+  } @else {
+    <p class="empty">Nenhum projeto. Clique em “novo projeto”.</p>
+  }
+</div>
+
+<adm-save-bar [dirty]="dirty" [status]="status()" [error]="error()" (save)="save()" (discard)="discard()" />

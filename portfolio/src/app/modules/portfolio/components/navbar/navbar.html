@@ -1,0 +1,17 @@
+<nav class="container" aria-label="Seções">
+  <a class="brand" href="#top" aria-label="Voltar ao topo">
+    <span class="prompt">~/</span>lucas-honorio<span class="caret" aria-hidden="true"></span>
+  </a>
+
+  <ul>
+    @for (link of links; track link.id; let i = $index) {
+      <li>
+        <a [href]="'#' + link.id" [class.active]="active() === link.id" [attr.aria-current]="active() === link.id ? 'true' : null">
+          <span class="num">0{{ i + 1 }}</span>{{ link.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
+
+<div class="progress" aria-hidden="true"><span [style.transform]="'scaleX(' + progress() / 100 + ')'"></span></div>

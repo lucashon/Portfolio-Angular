@@ -1,0 +1,50 @@
+<div class="shell">
+  <aside class="side">
+    <a routerLink="/" class="brand"><span>~/</span>admin<i aria-hidden="true"></i></a>
+
+    <nav aria-label="Seções do portfólio">
+      @for (t of tabs; track t.id) {
+        <button type="button" [class.on]="tab() === t.id" [attr.aria-current]="tab() === t.id ? 'page' : null" (click)="tab.set(t.id)">
+          <span class="material-icons" aria-hidden="true">{{ t.icon }}</span>
+          {{ t.label }}
+          @if (count(t.id) !== null) { <small>{{ count(t.id) }}</small> }
+        </button>
+      }
+    </nav>
+
+    <div class="foot">
+      <p class="source" [class.live]="content.source() === 'supabase'">
+        {{ content.source() === 'supabase' ? 'conteúdo do banco' : 'usando dados locais' }}
+      </p>
+      @if (content.source() === 'seed') {
+        <button type="button" class="btn btn-secondary btn-sm" [disabled]="publishing()" (click)="publishAll()">
+          {{ publishing() ? 'Publicando…' : 'Publicar dados iniciais' }}
+        </button>
+      }
+      <p class="user" [title]="email()">{{ email() }}</p>
+      <div class="row">
+        <a routerLink="/" target="_blank" class="btn btn-ghost btn-sm">Ver site ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Sair</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    @for (t of tabs; track t.id) {
+      @if (tab() === t.id) {
+        <header>
+          <p class="crumb">admin / <b>{{ t.id }}</b></p>
+          <h1>{{ t.label }}</h1>
+        </header>
+      }
+    }
+
+    @switch (tab()) {
+      @case ('profile') { <adm-profile-editor /> }
+      @case ('projects') { <adm-projects-editor /> }
+      @case ('experiences') { <adm-timeline-editor section="experiences" /> }
+      @case ('education') { <adm-timeline-editor section="education" /> }
+      @case ('skills') { <adm-skills-editor /> }
+    }
+  </main>
+</div>

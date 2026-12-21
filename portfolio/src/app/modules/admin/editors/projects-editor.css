@@ -1,0 +1,153 @@
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.list {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.new {
+  width: 100%;
+}
+
+ol {
+  display: grid;
+  gap: 4px;
+  max-height: calc(100vh - 220px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    background: var(--surface-1);
+  }
+
+  &.on {
+    background: var(--surface-1);
+    border-color: rgba(21, 178, 85, 0.5);
+  }
+}
+
+.pick {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  > img,
+  .ph {
+    flex-shrink: 0;
+    width: 48px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--surface-3);
+  }
+
+  .ph {
+    display: grid;
+    place-items: center;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.txt {
+  display: grid;
+  min-width: 0;
+
+  b,
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  small {
+    font: 11px var(--font-mono);
+    color: var(--text-3);
+  }
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .adm-icon-btn {
+    width: 22px;
+    height: 18px;
+    border: 0;
+
+    .material-icons {
+      font-size: 15px;
+    }
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.danger {
+  margin-top: 12px;
+  color: #ff8b8b;
+
+  &:hover {
+    border-color: rgba(255, 107, 107, 0.5) !important;
+    background: rgba(255, 107, 107, 0.06) !important;
+    box-shadow: none !important;
+  }
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .list {
+    position: static;
+  }
+
+  ol {
+    max-height: 260px;
+  }
+}

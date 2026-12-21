@@ -1,0 +1,90 @@
+<dialog #dialog (close)="closed.emit()" (click)="onClick($event)" (keydown)="onKey($event)" aria-labelledby="pd-title">
+  @let p = project();
+
+  <div class="sheet">
+    <header class="bar">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="path">~/projetos/<b>{{ p.repo }}</b></span>
+
+      <div class="nav">
+        @if (total() > 1) {
+          <span class="count">{{ pad(position()) }} / {{ pad(total()) }}</span>
+          <button type="button" (click)="navigate.emit(-1)" aria-label="Projeto anterior">
+            <span class="material-icons">chevron_left</span>
+          </button>
+          <button type="button" (click)="navigate.emit(1)" aria-label="Próximo projeto">
+            <span class="material-icons">chevron_right</span>
+          </button>
+        }
+        <button type="button" (click)="close()" aria-label="Fechar" autofocus>
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- recria o conteúdo a cada projeto: rola para o topo e repete a animação -->
+    @for (item of [p]; track item.title) {
+      <div class="scroll">
+        @if (item.cover) {
+          <img class="shot" [src]="item.cover" [alt]="'Tela do projeto ' + item.title" width="800" height="500">
+        }
+
+        <div class="content">
+          <div class="main">
+            <span class="context">
+              <img [src]="icon(item.tech)" alt="" width="18" height="18">
+              {{ item.context }}
+            </span>
+            <h2 id="pd-title">{{ item.title }}</h2>
+            <p class="description">{{ item.description }}</p>
+
+            @if (item.highlights?.length) {
+              <h3>Destaques</h3>
+              <ul class="highlights">
+                @for (h of item.highlights; track h) {
+                  <li>{{ h }}</li>
+                }
+              </ul>
+            }
+
+            <h3>Stack completa <span>{{ item.tags.length }}</span></h3>
+            <ul class="tags">
+              @for (tag of item.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          </div>
+
+          <aside class="spec" aria-label="Ficha técnica">
+            <h3>Ficha técnica</h3>
+            <dl>
+              <div><dt>categoria</dt><dd>{{ item.context }}</dd></div>
+              @if (item.year) {
+                <div><dt>ano</dt><dd>{{ item.year }}</dd></div>
+              }
+              @if (item.status) {
+                <div><dt>status</dt><dd class="status">{{ item.status }}</dd></div>
+              }
+              @for (s of item.specs ?? []; track s.label) {
+                <div><dt>{{ s.label.toLowerCase() }}</dt><dd>{{ s.value }}</dd></div>
+              }
+              <div><dt>repositório</dt><dd><code>lucashon/{{ item.repo }}</code></dd></div>
+            </dl>
+
+            <div class="actions">
+              <a class="btn btn-primary" [href]="github(item.repo)" target="_blank" rel="noopener">
+                <span class="btn-icon" aria-hidden="true" style="--icon: url(assets/icons/github.svg)"></span>
+                Ver código
+              </a>
+              @if (item.demo) {
+                <a class="btn btn-secondary" [href]="item.demo" target="_blank" rel="noopener">
+                  Ver online <span aria-hidden="true">↗</span>
+                </a>
+              }
+            </div>
+          </aside>
+        </div>
+      </div>
+    }
+  </div>
+</dialog>

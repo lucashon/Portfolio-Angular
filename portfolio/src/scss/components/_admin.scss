@@ -1,0 +1,150 @@
+/* ---------- formulários do painel admin ---------- */
+.adm-field {
+  display: grid;
+  gap: 6px;
+
+  > span {
+    font: 12px var(--font-mono);
+    color: var(--text-3);
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+}
+
+.adm-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  font: 14px/1.5 var(--font-sans);
+  color: var(--text-1);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+
+  &::placeholder {
+    color: var(--text-3);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+}
+
+textarea.adm-input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.adm-card {
+  padding: 20px;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.adm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+  cursor: pointer;
+
+  input {
+    accent-color: var(--primary);
+  }
+}
+
+/* botões pequenos de ícone (subir, descer, remover) */
+.adm-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--text-3);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  .material-icons {
+    font-size: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--text-1);
+    border-color: var(--line-strong);
+  }
+
+  &.danger:hover {
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.5);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.btn.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* barra fixa de salvar no rodapé de cada editor */
+.adm-savebar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 0;
+  background: linear-gradient(transparent, var(--bg) 30%);
+
+  .status {
+    margin-right: auto;
+    font: 12px var(--font-mono);
+    color: var(--text-3);
+
+    &.dirty {
+      color: #f5c451;
+    }
+    &.ok {
+      color: var(--primary);
+    }
+    &.err {
+      color: #ff6b6b;
+    }
+  }
+}

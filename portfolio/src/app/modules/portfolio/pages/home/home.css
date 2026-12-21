@@ -1,23 +1,100 @@
-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+/* ritmo vertical único entre as seções */
+main > * {
+  display: block;
+  margin-top: var(--section-gap);
 }
 
-main {
-  padding-bottom: 40px;
-}
-
-footer {
-  padding: 30px 20px;
-  border-top: 1px solid var(--line);
-  text-align: center;
+.placeholder {
+  min-height: 400px;
+  display: grid;
+  place-items: center;
 
   p {
-    margin: 0;
     font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--grey);
+    font-size: 13px;
+    color: var(--text-3);
   }
+}
+
+/* ---------- contato / rodapé ---------- */
+footer {
+  position: relative;
+  margin-top: var(--section-gap);
+  padding: 96px 0 32px;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+
+  /* brilho verde vindo de baixo */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -320px;
+    width: 900px;
+    height: 480px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(21, 178, 85, 0.16), transparent);
+    pointer-events: none;
+  }
+}
+
+h2 {
+  max-width: 16ch;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin-top: 16px;
+  font-size: 17px;
+}
+
+.mail {
+  display: inline-block;
+  margin-top: 32px;
+  font: 500 clamp(18px, 2.6vw, 26px) var(--font-mono);
+  color: var(--primary);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+  word-break: break-all;
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+
+  a {
+    font-size: 15px;
+    color: var(--text-2);
+    transition: color 0.2s var(--ease);
+
+    &:hover {
+      color: var(--text-1);
+    }
+  }
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.build::before {
+  content: '● ';
+  color: var(--primary);
 }

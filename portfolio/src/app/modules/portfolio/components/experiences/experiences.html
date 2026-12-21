@@ -1,28 +1,33 @@
 <div class="container reveal">
   <div class="columns">
-    <div>
+    <section>
+      <p class="kicker"><b>02</b> trajetória</p>
       <h2 class="section-title">Experiência</h2>
       <ng-container *ngTemplateOutlet="timeline; context: { $implicit: arrayExperiences() }"></ng-container>
-    </div>
+    </section>
 
-    <div>
+    <section>
+      <p class="kicker"><b>02.1</b> formação</p>
       <h2 class="section-title">Formação</h2>
       <ng-container *ngTemplateOutlet="timeline; context: { $implicit: arrayEducation() }"></ng-container>
-    </div>
+    </section>
   </div>
 </div>
 
 <ng-template #timeline let-items>
-  @for (item of items; track item.title) {
-    <details [open]="item.open">
-      <summary>
-        <p>
-          <strong>{{ item.title }}</strong>
-          <span>{{ item.place }}</span>
-        </p>
-        <time>{{ item.period }}</time>
-      </summary>
-      <article [innerHTML]="item.text"></article>
-    </details>
-  }
+  <ol>
+    @for (item of items; track item.title) {
+      <li [class.current]="item.current">
+        <details open>
+          <summary>
+            <time>{{ item.period }}</time>
+            <h3>{{ item.title }}</h3>
+            <span class="place">{{ item.place }}</span>
+            <span class="material-icons toggle" aria-hidden="true">expand_more</span>
+          </summary>
+          <p [innerHTML]="item.text"></p>
+        </details>
+      </li>
+    }
+  </ol>
 </ng-template>

@@ -1,105 +1,130 @@
-/* experiência e formação lado a lado no desktop */
 .columns {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 80px;
 }
 
-@media (max-width: 900px) {
-  .columns {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
-
-/* linha do tempo feita com bordas, sem biblioteca */
-details {
+/* ---------- linha do tempo ---------- */
+ol {
   position: relative;
-  margin-left: 8px;
-  padding: 0 0 22px 28px;
-  border-left: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-  &:last-of-type {
-    border-left-color: transparent;
-  }
-
-  /* bolinha da linha do tempo */
+  /* trilho */
   &::before {
     content: '';
     position: absolute;
-    left: -6px;
-    top: 14px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 1px solid var(--primary);
-    background: var(--black);
-    transition: 0.3s var(--ease);
+    top: 8px;
+    bottom: 8px;
+    left: 4px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+}
+
+li {
+  position: relative;
+  padding-left: 32px;
+
+  & + li {
+    margin-top: 36px;
   }
 
-  &[open]::before,
-  &:hover::before {
-    background: var(--primary);
-    box-shadow: 0 0 12px 2px var(--primary-glow);
+  /* marcador */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--text-3);
+  }
+
+  /* item em andamento: único ponto preenchido e período em verde */
+  &.current {
+    &::before {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    time {
+      color: var(--primary);
+    }
   }
 }
 
 summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 14px;
-  border-radius: 8px;
-  cursor: pointer;
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding-right: 32px;
   list-style: none;
-  transition: background 0.3s var(--ease);
+  cursor: pointer;
 
   &::-webkit-details-marker {
     display: none;
   }
 
-  &:hover {
-    background: var(--black-020);
-  }
-
-  p {
-    display: flex;
-    flex-direction: column;
-    align-items: baseline;
-    gap: 2px;
-    margin: 8px 0;
-  }
-
-  span {
-    color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: 14px;
-  }
-
-  time {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--grey);
+  &:hover .toggle {
+    color: var(--text-1);
   }
 }
 
-article {
-  padding: 4px 14px 0;
-  color: #c9c9cf;
+time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+}
+
+h3 {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.place {
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+/* indicador de recolher/expandir */
+.toggle {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  font-size: 20px;
+  color: var(--text-3);
+  transition:
+    transform 0.25s var(--ease),
+    color 0.2s var(--ease);
+}
+
+details:not([open]) .toggle {
+  transform: rotate(-90deg);
+}
+
+p {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 15px;
   line-height: 1.7;
-  animation: open 0.4s var(--ease);
 }
 
-article ::ng-deep b {
-  color: var(--withe);
+p ::ng-deep b {
+  color: var(--text-1);
   font-weight: 500;
 }
 
-@keyframes open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: var(--section-gap);
   }
 }

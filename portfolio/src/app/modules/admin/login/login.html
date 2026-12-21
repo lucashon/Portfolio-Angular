@@ -1,0 +1,40 @@
+<main>
+  <form class="panel" (ngSubmit)="submit()" #f="ngForm">
+    <header class="bar">
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>~/admin/login</span>
+    </header>
+
+    <div class="body">
+      <h1>Painel do portfólio</h1>
+      <p class="sub">Acesso restrito ao administrador.</p>
+
+      @if (!configured) {
+        <p class="alert">
+          O Supabase ainda não foi configurado. Preencha <code>src/environments/environment.ts</code>
+          e rode o SQL de <code>supabase/schema.sql</code>.
+        </p>
+      }
+
+      <label class="adm-field">
+        <span>e-mail</span>
+        <input class="adm-input" type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
+      </label>
+
+      <label class="adm-field">
+        <span>senha</span>
+        <input class="adm-input" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" />
+      </label>
+
+      @if (error()) {
+        <p class="alert" role="alert">{{ error() }}</p>
+      }
+
+      <button class="btn btn-primary" type="submit" [disabled]="loading() || f.invalid || !configured">
+        {{ loading() ? 'Entrando…' : 'Entrar' }}
+      </button>
+
+      <a routerLink="/" class="back">← voltar ao site</a>
+    </div>
+  </form>
+</main>

@@ -1,0 +1,248 @@
+import { IContent } from '../modules/portfolio/interface/content.interface';
+
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
+
+/** Aceita caminho curto do devicon ('java/java-original.svg'), asset local ou URL completa. */
+export function resolveIcon(path: string): string {
+  if (!path) return '';
+  if (/^(https?:|assets\/|data:|\/)/.test(path)) return path;
+  return DEVICON + path;
+}
+
+/**
+ * Conteúdo padrão do site. É usado quando o Supabase ainda não foi configurado
+ * ou quando uma seção ainda não foi salva pelo painel admin.
+ */
+export const SEED: IContent = {
+  profile: {
+    name: 'Lucas Honório',
+    role: 'Desenvolvedor Full Stack',
+    company: 'no SENAI',
+    typed: ['APIs REST', 'Node.js', 'NestJS', 'Angular', 'React', 'Laravel', '.NET'],
+    bio: `Desenvolvedor full stack com foco em back-end e integrações: construo e consumo APIs REST, cuido de fluxos de dados
+e já participei da migração de produtos para a nuvem (GCP). Cursando o 4º período de Sistemas de Informação no IFAL e
+técnico em Informática para Internet pelo SESI SENAI, com um carinho especial por projetos de acessibilidade e impacto social.`,
+    location: 'Maceió, Alagoas · Brasil',
+    avatar: 'https://github.com/lucashon.png?size=600',
+    cv: 'cv.pdf',
+    linkedin: 'https://www.linkedin.com/in/lucas-honorio-40a624295/',
+    contacts: [
+      { label: 'WhatsApp', value: '(82) 98834-3201', href: 'https://wa.me/5582988343201', icon: 'assets/icons/whatsapp.svg' },
+      { label: 'E-mail', value: 'lucas.honorio2916@gmail.com', href: 'mailto:lucas.honorio2916@gmail.com', icon: 'assets/icons/mail.svg' },
+      { label: 'Instagram', value: '@llucashon', href: 'https://instagram.com/llucashon', icon: 'assets/icons/instagram.svg' },
+      { label: 'GitHub', value: 'github.com/lucashon', href: 'https://github.com/lucashon', icon: 'assets/icons/github.svg' },
+    ],
+  },
+
+  skills: [
+    {
+      title: 'Front-end',
+      items: [
+        { src: 'angular/angular-original.svg', alt: 'Angular' },
+        { src: 'react/react-original.svg', alt: 'React' },
+        { src: 'typescript/typescript-original.svg', alt: 'TypeScript' },
+        { src: 'javascript/javascript-original.svg', alt: 'JavaScript' },
+        { src: 'tailwindcss/tailwindcss-original.svg', alt: 'Tailwind CSS' },
+        { src: 'sass/sass-original.svg', alt: 'Sass' },
+      ],
+    },
+    {
+      title: 'Back-end e APIs',
+      items: [
+        { src: 'assets/icons/nodejs.svg', alt: 'Node.js' },
+        { src: 'nestjs/nestjs-original.svg', alt: 'NestJS' },
+        { src: 'laravel/laravel-original.svg', alt: 'PHP / Laravel' },
+        { src: 'csharp/csharp-original.svg', alt: 'C# / .NET' },
+        { src: 'java/java-original.svg', alt: 'Java' },
+        { src: 'json/json-original.svg', alt: 'REST, SOAP e Webhooks' },
+      ],
+    },
+    {
+      title: 'Dados e nuvem',
+      items: [
+        { src: 'oracle/oracle-original.svg', alt: 'Oracle' },
+        { src: 'mysql/mysql-original.svg', alt: 'MySQL' },
+        { src: 'postgresql/postgresql-original.svg', alt: 'PostgreSQL' },
+        { src: 'sequelize/sequelize-original.svg', alt: 'Sequelize (ORM)' },
+        { src: 'googlecloud/googlecloud-original.svg', alt: 'Google Cloud (GCP)' },
+      ],
+    },
+    {
+      title: 'DevOps, testes e ferramentas',
+      items: [
+        { src: 'docker/docker-original.svg', alt: 'Docker' },
+        { src: 'git/git-original.svg', alt: 'Git e GitHub' },
+        { src: 'jest/jest-plain.svg', alt: 'Jest' },
+        { src: 'jasmine/jasmine-original.svg', alt: 'Jasmine' },
+        { src: 'postman/postman-original.svg', alt: 'Postman / Insomnia' },
+        { src: 'linux/linux-original.svg', alt: 'Linux' },
+      ],
+    },
+  ],
+
+  experiences: [
+    {
+      title: 'Desenvolvedor Web Full Stack / Back-end',
+      place: 'SENAI',
+      period: 'Atual',
+      current: true,
+      text: `Desenvolvimento e manutenção de aplicações web integradas via <b>APIs REST</b>, com endpoints em <b>Node.js</b>, <b>NestJS</b> e <b>MySQL</b> (Sequelize). Participei da <b>migração em massa de produtos para o Google Cloud (GCP)</b> garantindo a integridade dos dados, escrevo <b>testes unitários e de integração</b> (Jest, Jasmine, PHP/Laravel), investigo e resolvo problemas em produção e produzo documentação técnica, em time ágil com <b>Scrum</b>.`,
+    },
+    {
+      title: 'Estagiário em Desenvolvimento',
+      place: 'SENAI',
+      period: 'Estágio',
+      text: `Primeiro contato profissional com desenvolvimento web: manutenção de aplicações, criação de telas responsivas e integração com APIs REST.`,
+    },
+    {
+      title: 'Analista de TI',
+      place: '1º Cartório de Casamentos e Notas de Maceió',
+      period: '6 meses · CLT',
+      text: `Automação de rotinas, atualização e administração de bases de dados e apoio aos <b>processos administrativos</b> do cartório.`,
+    },
+  ],
+
+  education: [
+    {
+      title: 'Bacharelado em Sistemas de Informação',
+      place: 'IFAL',
+      period: 'Cursando · 4º período',
+      current: true,
+      text: `Projetos acadêmicos em Programação Orientada a Objetos (<b>Java</b>), <b>padrões de projeto</b> e administração de banco de dados <b>Oracle</b>.`,
+    },
+    {
+      title: 'Técnico em Informática para Internet',
+      place: 'SESI SENAI',
+      period: '2022 – 2023',
+      text: `Formação técnica em <b>desenvolvimento web full stack</b>: HTML, CSS, JavaScript, Node.js, bancos de dados e versionamento com Git.`,
+    },
+  ],
+
+  // tecnologias levantadas do package.json / pom.xml / .csproj de cada repositório
+  projects: [
+    {
+      title: 'Inclusion Map',
+      repo: 'InclusionMap',
+      tech: 'assets/icons/nodejs.svg',
+      cover: 'assets/projects/inclusionmap.webp',
+      context: 'Full stack',
+      description:
+        'Plataforma open-source para prefeituras mapearem as demandas de Pessoas com Deficiência. Cadastro de cidadãos com upload de fotos, login com senha criptografada, painel administrativo com filtros e ambiente pronto para subir com Docker.',
+      tags: ['Node.js', 'Express', 'Arquitetura MVC', 'Handlebars', 'Sequelize', 'MySQL 8', 'Sessões', 'bcrypt', 'Helmet', 'Multer', 'Bootstrap 5', 'Docker Compose', 'Git'],
+      specs: [
+        { label: 'Arquitetura', value: 'MVC com renderização no servidor' },
+        { label: 'Banco', value: 'MySQL 8 via Sequelize' },
+        { label: 'Segurança', value: 'bcrypt, sessões e Helmet' },
+        { label: 'Infra', value: 'Docker Compose' },
+      ],
+      highlights: ['Upload de fotos com Multer', 'Painel administrativo com filtros', 'Pensado para uso por prefeituras'],
+    },
+    {
+      title: 'PDOF · Acessibilidade Urbana',
+      repo: 'PDOF-oracle-Database',
+      tech: 'oracle/oracle-original.svg',
+      cover: 'assets/projects/pdof.webp',
+      context: 'Banco de dados',
+      description:
+        'Banco de dados Oracle para registrar barreiras de acessibilidade nas cidades: modelagem conceitual, lógica e física, volumetria, segurança por papéis, tablespaces e plano de recuperação de desastres testado.',
+      tags: ['Oracle 21c', 'SQL', 'PL/SQL', 'Triggers', 'Sequences', 'Views', 'Tablespaces', 'Roles', 'Data Modeler', 'LGPD', 'Git'],
+      specs: [
+        { label: 'SGBD', value: 'Oracle 21c' },
+        { label: 'Modelagem', value: 'Conceitual, lógica e física' },
+        { label: 'Segurança', value: 'Roles e adequação à LGPD' },
+        { label: 'Recuperação', value: 'Plano de desastre testado' },
+      ],
+    },
+    {
+      title: 'ComodatoHub',
+      repo: 'ComodatoHUB',
+      tech: 'java/java-original.svg',
+      cover: 'assets/projects/comodatohub.webp',
+      context: 'Programação Orientada a Objetos',
+      description:
+        'Sistema de empréstimo de equipamentos corporativos com regras de negócio, histórico e perfis. Arquitetura em camadas (View → BO → DAO), interface web e console sobre as mesmas regras e 35 testes unitários.',
+      tags: ['Java 17', 'Maven', 'POO', 'BO / VO / DAO', 'JDBC', 'SQLite', 'JUnit 5', 'Singleton', 'Factory', 'HttpServer', 'Git'],
+      specs: [
+        { label: 'Arquitetura', value: 'Camadas View → BO → DAO' },
+        { label: 'Banco', value: 'SQLite via JDBC' },
+        { label: 'Testes', value: '35 testes com JUnit 5' },
+        { label: 'Interfaces', value: 'Web (HttpServer) e console' },
+      ],
+    },
+    {
+      title: 'Controle Financeiro',
+      repo: 'C-',
+      tech: 'dot-net/dot-net-original.svg',
+      cover: 'assets/projects/financeiro.webp',
+      context: 'Full stack',
+      description:
+        'Gestão de finanças domésticas com API REST em ASP.NET Core e SPA em React. Exclusão em cascata, regra de idade para receitas, formulários validados com Zod e dashboard com saldo em tempo real.',
+      tags: ['.NET 8', 'C#', 'ASP.NET Core', 'Entity Framework', 'Persistência JSON', 'Swagger', 'React', 'TypeScript', 'Vite', 'Axios', 'React Hook Form', 'Zod', 'ESLint', 'Git'],
+      specs: [
+        { label: 'API', value: 'REST em ASP.NET Core (.NET 8)' },
+        { label: 'Front-end', value: 'SPA em React + Vite' },
+        { label: 'Validação', value: 'React Hook Form + Zod' },
+        { label: 'Docs', value: 'Swagger' },
+      ],
+    },
+    {
+      title: 'Clone do Twitter',
+      repo: 'Projetotwitter',
+      tech: 'javascript/javascript-original.svg',
+      cover: 'assets/projects/twitter.webp',
+      context: 'Front-end',
+      description:
+        'Recriação da interface do Twitter com feed renderizado dinamicamente, curtidas, barra lateral e modo escuro, com toda a lógica em JavaScript puro.',
+      tags: ['JavaScript', 'Manipulação do DOM', 'HTML5', 'CSS3', 'Bootstrap 5', 'Bootstrap Icons', 'Git'],
+    },
+    {
+      title: 'Clube Página 82',
+      repo: 'club_page_82',
+      tech: 'react/react-original.svg',
+      cover: 'assets/projects/clubepagina82.webp',
+      context: 'Front-end',
+      description:
+        'Plataforma para amantes de livros com login, cadastro, biblioteca, detalhes do livro, comunidade, eventos e perfil, tudo com animações fluidas entre as telas.',
+      tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Motion', 'React Router', 'Lucide', 'Git'],
+    },
+    {
+      title: 'InstaCats',
+      repo: 'insta-Cats',
+      tech: 'assets/icons/nodejs.svg',
+      cover: 'assets/projects/instacats.webp',
+      context: 'Back-end MVC',
+      description:
+        'Um Instagram só para gatos: cadastro e login com senha criptografada, sessões de usuário e publicações, numa arquitetura MVC com renderização no servidor.',
+      tags: ['Node.js', 'Express', 'Arquitetura MVC', 'Handlebars', 'Sequelize', 'MySQL', 'Sessões', 'bcrypt', 'Git'],
+    },
+    {
+      title: 'Pensador',
+      repo: 'Pensador',
+      tech: 'assets/icons/nodejs.svg',
+      context: 'Back-end MVC',
+      description:
+        'Rede para compartilhar pensamentos, inspirada no Twitter: autenticação com sessões, mensagens de feedback, painel do usuário e CRUD de publicações.',
+      tags: ['Node.js', 'Express', 'Arquitetura MVC', 'Handlebars', 'Sequelize', 'MySQL', 'Sessões', 'bcrypt', 'Flash messages', 'Git'],
+    },
+    {
+      title: 'Padrões de Projeto',
+      repo: 'Design-Patterns',
+      tech: 'java/java-original.svg',
+      context: 'Programação Orientada a Objetos',
+      description:
+        'Refatoração de sete desafios aplicando padrões do GoF, cada um com sua classe Main para demonstrar o antes e o depois.',
+      tags: ['Java', 'Strategy', 'Singleton', 'Factory Method', 'Abstract Factory', 'Adapter', 'Observer', 'Decorator', 'Git'],
+    },
+    {
+      title: 'Projeto Card',
+      repo: 'projetoCard',
+      tech: 'css3/css3-original.svg',
+      cover: 'assets/projects/projetocard.webp',
+      context: 'CSS',
+      description:
+        'Estudo focado em CSS: card de perfil com foto, tipografia e botão de curtir, construído do zero e publicado no GitHub Pages.',
+      tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages', 'Git'],
+      demo: 'https://lucashon.github.io/projetoCard/',
+    },
+  ],
+};

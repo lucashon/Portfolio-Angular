@@ -1,20 +1,43 @@
-<app-header></app-header>
+<app-navbar />
+<app-header />
 
 <main>
-  <app-knowledge></app-knowledge>
-  <app-experiences></app-experiences>
+  <app-knowledge />
+  <app-experiences />
 
   @defer (on viewport) {
-    <app-projects></app-projects>
-  }
-  @placeholder {
-    <section><h2>Carregando todos os projetos desenvolvidos...</h2></section>
-  }
-  @error {
-    <section><h2>Ocorreu um erro ao carregar os projetos.</h2></section>
+    <app-projects />
+  } @placeholder {
+    <section class="placeholder" id="projetos"><p>Carregando projetos…</p></section>
+  } @error {
+    <section class="placeholder"><p>Ocorreu um erro ao carregar os projetos.</p></section>
   }
 </main>
 
-<footer>
-  <p>Feito à mão com Angular e muito café · {{ year }}</p>
+<footer id="contato">
+  <div class="container reveal">
+    <p class="kicker"><b>04</b> contato</p>
+    <h2>Bora construir algo juntos?</h2>
+    <p class="lead">Aberto a oportunidades, freelas e boas conversas sobre código.</p>
+
+    @if (email(); as mail) {
+      <a class="mail" [href]="mail.href">{{ mail.value }} <span aria-hidden="true">↗</span></a>
+    }
+
+    <ul class="links">
+      @for (item of profile().contacts; track item.label) {
+        @if (!item.href.startsWith('mailto:')) {
+          <li><a [href]="item.href" target="_blank" rel="noopener">{{ item.label }}</a></li>
+        }
+      }
+      @if (profile().linkedin) {
+        <li><a [href]="profile().linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+      }
+    </ul>
+
+    <div class="bottom">
+      <span>© {{ year }} {{ profile().name }}</span>
+      <span class="build">build: angular · supabase · vercel</span>
+    </div>
+  </div>
 </footer>

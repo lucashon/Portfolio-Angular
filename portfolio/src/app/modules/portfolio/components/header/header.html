@@ -1,49 +1,59 @@
-<header>
-  <div class="container hero">
-    <div class="photo">
-      <img [src]="avatar()" (error)="onAvatarError()" alt="Foto de Lucas Honório" width="300" height="340" loading="eager">
-    </div>
+@let p = profile();
 
-    <div class="info">
-      <span class="hello">&gt; olá, eu sou</span>
-      <h1>Lucas Honório</h1>
-      <p class="role">Desenvolvedor Full Stack</p>
-      <p class="stack">Angular <b>·</b> React <b>·</b> Node.js <b>·</b> NestJS <b>·</b> .NET</p>
-      <p class="location">
-        <span class="status"><i></i> Desenvolvedor @ SENAI</span>
-        <span class="material-icons">place</span> Maceió, Alagoas
-      </p>
+<div class="grid-glow" aria-hidden="true"></div>
 
-      <p class="bio">
-        Cursando o 4º período de Sistemas de Informação no <strong>IFAL</strong> e
-        técnico em Informática para Internet pelo <strong>SESI SENAI</strong>.
-        Comecei como estagiário e hoje construo aplicações completas, do banco de dados à interface,
-        com um carinho especial por projetos de acessibilidade e impacto social.
-      </p>
+<div class="container hero">
+  <div class="info">
+    <p class="whoami"><span class="prompt">$</span> whoami</p>
+    <h1>{{ p.name }}</h1>
+    <p class="role">{{ p.role }} <span>{{ p.company }}</span></p>
+    <p class="stack">
+      <span class="sr-only">Tecnologias: {{ p.typed.join(', ') }}</span>
+      <span aria-hidden="true"><span class="prompt">&gt;</span> construindo com <b>{{ typed() }}</b><span class="caret"></span></span>
+    </p>
 
-      <nav>
-        <!-- TODO: colocar o PDF do currículo em public/cv.pdf -->
-        <a href="cv.pdf" target="_blank" class="btn btn-primary">
-          <span class="material-icons">download</span> Download CV
-        </a>
-        <a href="https://www.linkedin.com/in/lucas-honorio-40a624295/" target="_blank" rel="noopener" class="btn btn-secondary">
-          LinkedIn
-        </a>
-      </nav>
+    <p class="bio">{{ p.bio }}</p>
 
-      <ul class="contacts">
-        @for (item of contacts; track item.label) {
+    <nav aria-label="Currículo e contatos">
+      <div class="actions">
+        @if (p.cv) {
+          <a [href]="p.cv" download="Curriculo-Lucas-Honorio.pdf" class="btn btn-primary">
+            <span class="material-icons" aria-hidden="true">download</span> Download CV
+          </a>
+        }
+        @if (p.linkedin) {
+          <a [href]="p.linkedin" target="_blank" rel="noopener" class="btn btn-secondary">
+            <span class="btn-icon" aria-hidden="true" style="--icon: url(assets/icons/linkedin.svg)"></span> LinkedIn
+          </a>
+        }
+      </div>
+
+      <ul class="contacts" aria-label="Contatos">
+        @for (item of p.contacts; track item.label) {
           <li>
-            <a [href]="item.href" target="_blank" rel="noopener" [attr.aria-label]="item.label + ': ' + item.value">
-              <span class="icon" [style.--icon]="'url(' + item.icon + ')'"></span>
-              <span class="text">
-                <strong>{{ item.label }}</strong>
-                <span>{{ item.value }}</span>
-              </span>
+            <a class="btn btn-secondary" [href]="item.href" target="_blank" rel="noopener"
+              [title]="item.value" [attr.aria-label]="item.label + ': ' + item.value">
+              <span class="btn-icon" aria-hidden="true" [style.--icon]="'url(' + item.icon + ')'"></span>
+              {{ item.label }}
             </a>
           </li>
         }
       </ul>
-    </div>
+    </nav>
   </div>
-</header>
+
+  <figure class="photo">
+    <div class="frame">
+      <img [src]="avatarFailed() ? 'assets/perfil.png' : p.avatar" (error)="avatarFailed.set(true)"
+        [alt]="'Foto de ' + p.name" width="360" height="450" loading="eager">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+    </div>
+    <figcaption><span class="dot" aria-hidden="true"></span>{{ p.location }}</figcaption>
+  </figure>
+</div>
+
+<a class="scroll-hint" href="#stack" aria-label="Ir para o conteúdo">
+  <span>scroll</span>
+  <span class="line" aria-hidden="true"></span>
+</a>
