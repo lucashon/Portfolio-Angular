@@ -1,7 +1,9 @@
 import { Component, inject, input, model, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SupabaseService } from '../../../core/supabase.service';
+import { ToastService } from '../../../core/toast.service';
 import { resolveIcon } from '../../../core/seed';
+import { optimizeImage } from '../../../core/image';
 
 /** Campo de URL com botão de upload para o Supabase Storage e pré-visualização. */
 @Component({
@@ -32,6 +34,7 @@ import { resolveIcon } from '../../../core/seed';
 })
 export class UploadField {
   private supabase = inject(SupabaseService);
+  private toast = inject(ToastService);
 
   public label = input('Imagem');
   public folder = input('images');
@@ -50,9 +53,15 @@ export class UploadField {
     this.busy.set(true);
     this.error.set('');
     try {
-      this.value.set(await this.supabase.upload(file, this.folder()));
+      const optimized = await optimizeImage(file);
+      if (optimized.size > 5 * 1024 * 1024) throw new Error('Arquivo maior que 5 MB.');
+      this.value.set(await this.supabase.upload(optimized, this.folder()));
+      const kb = Math.round(optimized.size / 1024);
+      this.toast.success('Arquivo enviado (' + kb + ' KB)', 'Clique em “Salvar e publicar” para aplicar no site.');
     } catch (e) {
-      this.error.set((e as Error).message);
+      const message = (e as Error).message;
+      this.error.set(message);
+      this.toast.error('Falha no envio', message);
     } finally {
       this.busy.set(false);
       input.value = '';

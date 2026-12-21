@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ContentService } from '../../../core/content.service';
 import { SupabaseService } from '../../../core/supabase.service';
+import { ToastService } from '../../../core/toast.service';
 import { ContentKey } from '../../portfolio/interface/content.interface';
 import { ProfileEditor } from '../editors/profile-editor';
 import { ProjectsEditor } from '../editors/projects-editor';
@@ -20,6 +21,7 @@ export class Dashboard {
   private supabase = inject(SupabaseService);
   private router = inject(Router);
   public content = inject(ContentService);
+  private toast = inject(ToastService);
 
   public email = () => this.supabase.session()?.user.email ?? '';
 
@@ -43,15 +45,16 @@ export class Dashboard {
    * estão usando os dados locais (seed).
    */
   public async publishAll() {
-    if (!confirm('Publicar todas as seções no banco com o conteúdo atual?')) return;
+    const missing = this.content.missing();
+    if (!confirm(`Publicar no banco as seções que ainda não estão lá (${missing.length})?`)) return;
     this.publishing.set(true);
     try {
       const c = this.content.content();
-      for (const key of Object.keys(c) as ContentKey[]) await this.content.save(key, c[key]);
+      for (const key of missing) await this.content.save(key, c[key]);
       await this.content.load();
-      alert('Tudo publicado no Supabase.');
+      this.toast.success('Tudo publicado', 'O site agora lê o conteúdo do banco.');
     } catch (e) {
-      alert('Erro ao publicar: ' + (e as Error).message);
+      this.toast.error('Erro ao publicar', (e as Error).message);
     } finally {
       this.publishing.set(false);
     }

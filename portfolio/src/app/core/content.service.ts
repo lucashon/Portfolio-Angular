@@ -14,6 +14,8 @@ export class ContentService {
 
   public content = signal<IContent>(structuredClone(SEED));
   public source = signal<'seed' | 'supabase'>('seed');
+  /** Seções que ainda não existem no banco (o site usa o seed para elas). */
+  public missing = signal<ContentKey[]>([]);
 
   public profile = computed(() => this.content().profile);
   public skills = computed(() => this.content().skills);
@@ -36,11 +38,16 @@ export class ContentService {
     }
 
     const next = structuredClone(SEED);
+    const saved = new Set<string>();
     for (const row of result.data as { id: ContentKey; data: unknown }[]) {
-      if (row.id in next && row.data) (next as unknown as Record<string, unknown>)[row.id] = row.data;
+      if (row.id in next && row.data) {
+        (next as unknown as Record<string, unknown>)[row.id] = row.data;
+        saved.add(row.id);
+      }
     }
     this.content.set(next);
-    this.source.set('supabase');
+    this.source.set(saved.size ? 'supabase' : 'seed');
+    this.missing.set((Object.keys(SEED) as ContentKey[]).filter((k) => !saved.has(k)));
   }
 
   /** Salva uma seção inteira (upsert). Exige usuário admin pelas políticas RLS. */
@@ -51,8 +58,18 @@ export class ContentService {
     const { error } = await client
       .from('content')
       .upsert({ id: key, data, updated_at: new Date().toISOString() });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(friendlyError(error.message));
 
     this.content.update((c) => ({ ...c, [key]: structuredClone(data) }));
+    this.missing.update((list) => list.filter((k) => k !== key));
+    this.source.set('supabase');
   }
+}
+
+/** Traduz as mensagens técnicas mais comuns do Supabase. */
+function friendlyError(message: string): string {
+  if (/row-level security|permission denied/i.test(message)) return 'Sem permissão. Saia e entre de novo como administrador.';
+  if (/jwt expired|invalid jwt/i.test(message)) return 'Sua sessão expirou. Faça login novamente.';
+  if (/failed to fetch|network/i.test(message)) return 'Sem conexão com o servidor. Verifique sua internet.';
+  return message;
 }

@@ -1,5 +1,6 @@
 import { Directive, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../../../core/content.service';
+import { ToastService } from '../../../core/toast.service';
 import { ContentKey, IContent } from '../../portfolio/interface/content.interface';
 
 /**
@@ -9,6 +10,7 @@ import { ContentKey, IContent } from '../../portfolio/interface/content.interfac
 @Directive()
 export abstract class EditorBase<K extends ContentKey> {
   protected content = inject(ContentService);
+  protected toast = inject(ToastService);
   protected abstract get key(): K;
 
   public draft!: IContent[K];
@@ -31,15 +33,19 @@ export abstract class EditorBase<K extends ContentKey> {
     try {
       await this.content.save(this.key, this.draft);
       this.status.set('saved');
+      this.toast.success('Alterações salvas', 'Já estão publicadas no site.');
     } catch (e) {
-      this.error.set((e as Error).message);
+      const message = (e as Error).message;
+      this.error.set(message);
       this.status.set('error');
+      this.toast.error('Não foi possível salvar', message);
     }
   }
 
   public discard() {
     this.init();
     this.status.set('idle');
+    this.toast.info('Alterações descartadas');
   }
 
   /** Move um item da lista para cima (-1) ou para baixo (1). */

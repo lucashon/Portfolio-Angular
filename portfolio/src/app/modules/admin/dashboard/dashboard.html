@@ -13,10 +13,10 @@
     </nav>
 
     <div class="foot">
-      <p class="source" [class.live]="content.source() === 'supabase'">
-        {{ content.source() === 'supabase' ? 'conteúdo do banco' : 'usando dados locais' }}
+      <p class="source" [class.live]="!content.missing().length">
+        {{ content.missing().length ? content.missing().length + ' seção(ões) fora do banco' : 'tudo no banco' }}
       </p>
-      @if (content.source() === 'seed') {
+      @if (content.missing().length) {
         <button type="button" class="btn btn-secondary btn-sm" [disabled]="publishing()" (click)="publishAll()">
           {{ publishing() ? 'Publicando…' : 'Publicar dados iniciais' }}
         </button>
