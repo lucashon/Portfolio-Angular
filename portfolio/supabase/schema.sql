@@ -28,6 +28,13 @@ as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
 
+-- Permissões da API (projetos novos não expõem tabelas automaticamente).
+-- As políticas RLS continuam decidindo QUEM pode fazer o quê.
+grant usage on schema public to anon, authenticated;
+grant select on public.content to anon, authenticated;
+grant insert, update, delete on public.content to authenticated;
+grant select on public.admins to authenticated;
+
 -- content: qualquer visitante lê, só admin escreve
 drop policy if exists "content: leitura pública" on public.content;
 create policy "content: leitura pública" on public.content
@@ -39,6 +46,11 @@ create policy "content: admin escreve" on public.content
   using (public.is_admin())
   with check (public.is_admin());
 
+-- admins: sem políticas de insert/update/delete = ninguém altera pela API (só pelo painel do Supabase)
+revoke insert, update, delete on public.admins from anon, authenticated;
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
 -- admins: cada usuário só enxerga a própria linha (para o app saber se é admin)
 drop policy if exists "admins: vê a si mesmo" on public.admins;
 create policy "admins: vê a si mesmo" on public.admins
@@ -48,9 +60,14 @@ create policy "admins: vê a si mesmo" on public.admins
 -- ---------------------------------------------------------------------
 -- Storage: bucket público para imagens e CV
 -- ---------------------------------------------------------------------
-insert into storage.buckets (id, name, public)
-values ('portfolio', 'portfolio', true)
-on conflict (id) do nothing;
+-- só imagens e PDF, até 5 MB
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('portfolio', 'portfolio', true, 5242880,
+        array['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml', 'application/pdf'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "portfolio: admin envia" on storage.objects;
 create policy "portfolio: admin envia" on storage.objects

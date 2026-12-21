@@ -6,7 +6,7 @@
  * Enquanto estiver vazio, o site usa o conteúdo de src/app/core/seed.ts.
  */
 export const environment = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://pgcwjgmqoenevflglvdc.supabase.co',
+  supabaseAnonKey: 'sb_publishable_mmWexT7w5xUuiECpwmelmg_udz1ZMtG',
   storageBucket: 'portfolio',
 };

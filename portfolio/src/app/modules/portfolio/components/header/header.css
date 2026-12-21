@@ -295,6 +295,12 @@ figcaption {
     grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
   }
+
+  /* contatos em grade 2×2 para não sobrar botão sozinho */
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
 }
 
 @media (max-width: 760px) {
@@ -329,8 +335,15 @@ figcaption {
     grid-template-columns: 1fr 1fr;
   }
 
+  .contacts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions .btn,
   .contacts .btn {
     width: 100%;
+    padding-inline: 10px;
+    white-space: nowrap;
   }
 
   .scroll-hint {
