@@ -115,14 +115,19 @@ dialog {
 
 /* ---------- conteúdo ---------- */
 .scroll {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   animation: swap 0.35s var(--ease);
 }
 
 .shot {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   max-height: 380px;
   object-fit: cover;
   object-position: top;
@@ -284,14 +289,39 @@ dd {
 
 @media (max-width: 800px) {
   dialog {
+    inset: 0;
     width: 100%;
-    max-height: 100dvh;
-    margin: auto 0 0;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+
+  dialog[open] .sheet {
+    animation: slide-up 0.35s var(--ease);
   }
 
   .sheet {
-    max-height: 92dvh;
-    border-radius: var(--radius) var(--radius) 0 0;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .bar {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+
+  .nav button {
+    width: 40px;
+    height: 40px; /* alvo de toque maior */
+  }
+
+  .shot {
+    max-height: none;
   }
 
   .lights {
@@ -301,7 +331,7 @@ dd {
   .content {
     grid-template-columns: 1fr;
     gap: 8px;
-    padding: 24px 20px 32px;
+    padding: 24px 20px calc(32px + env(safe-area-inset-bottom));
   }
 
   .spec {
@@ -319,6 +349,13 @@ dd {
   from {
     opacity: 0;
     transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
   }
 }
 

@@ -32,13 +32,23 @@ export class ProjectDetail {
     const destroyRef = inject(DestroyRef);
     const opener = document.activeElement as HTMLElement | null;
 
+    // trava a rolagem do fundo; no iOS Safari só `overflow: hidden` não basta
+    const scrollY = window.scrollY;
+    const body = document.body.style;
+    const html = document.documentElement.style;
+
     afterNextRender(() => {
       this.dialog().nativeElement.showModal();
-      document.documentElement.style.overflow = 'hidden';
+      html.overflow = 'hidden';
+      html.scrollBehavior = 'auto';
+      Object.assign(body, { position: 'fixed', top: `-${scrollY}px`, left: '0', right: '0', width: '100%' });
     });
 
     destroyRef.onDestroy(() => {
-      document.documentElement.style.overflow = '';
+      Object.assign(body, { position: '', top: '', left: '', right: '', width: '' });
+      html.overflow = '';
+      window.scrollTo(0, scrollY);
+      html.scrollBehavior = '';
       opener?.focus({ preventScroll: true }); // devolve o foco ao card
     });
   }

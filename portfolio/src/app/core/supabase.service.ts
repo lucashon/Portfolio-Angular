@@ -36,9 +36,18 @@ export class SupabaseService {
     return data.session;
   }
 
-  public async signIn(email: string, password: string) {
+  /** Entra com e-mail ou com o nome de usuário do admin (resolvido no banco). */
+  public async signIn(login: string, password: string) {
     const client = await this.client();
     if (!client) throw new Error('Supabase não configurado (src/environments/environment.ts).');
+
+    let email = login.trim();
+    if (!email.includes('@')) {
+      const { data } = await client.rpc('login_email', { p_username: email });
+      if (!data) throw new Error('Usuário ou senha incorretos.');
+      email = data as string;
+    }
+
     const { error } = await client.auth.signInWithPassword({ email, password });
     if (error) throw new Error(this.translate(error.message));
   }
@@ -71,7 +80,7 @@ export class SupabaseService {
   }
 
   private translate(message: string) {
-    if (/invalid login credentials/i.test(message)) return 'E-mail ou senha incorretos.';
+    if (/invalid login credentials/i.test(message)) return 'Usuário ou senha incorretos.';
     if (/email not confirmed/i.test(message)) return 'Confirme o e-mail antes de entrar.';
     return message;
   }

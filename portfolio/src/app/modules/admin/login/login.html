@@ -17,8 +17,9 @@
       }
 
       <label class="adm-field">
-        <span>e-mail</span>
-        <input class="adm-input" type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
+        <span>e-mail ou usuário</span>
+        <input class="adm-input" type="text" name="email" [(ngModel)]="email" required autocomplete="username"
+          autocapitalize="none" spellcheck="false" />
       </label>
 
       <label class="adm-field">

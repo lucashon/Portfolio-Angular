@@ -85,9 +85,33 @@ create policy "portfolio: admin remove" on storage.objects
   using (bucket_id = 'portfolio' and public.is_admin());
 
 -- ---------------------------------------------------------------------
+-- Login por nome de usuário: o admin pode entrar com "usuario" em vez do e-mail.
+-- A função só encontra usuários que estão em `admins` e devolve apenas o e-mail.
+-- ---------------------------------------------------------------------
+alter table public.admins add column if not exists username text unique;
+
+create or replace function public.login_email(p_username text)
+returns text
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select u.email
+  from public.admins a
+  join auth.users u on u.id = a.user_id
+  where a.username is not null
+    and lower(a.username) = lower(trim(p_username))
+  limit 1;
+$$;
+
+revoke execute on function public.login_email(text) from public;
+grant execute on function public.login_email(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
 -- DEPOIS de criar seu usuário em Authentication → Users → Add user,
 -- rode a linha abaixo trocando pelo seu e-mail:
 --
--- insert into public.admins (user_id)
--- select id from auth.users where email = 'SEU_EMAIL_AQUI';
+-- insert into public.admins (user_id, username)
+-- select id, 'SEU_USUARIO' from auth.users where email = 'SEU_EMAIL_AQUI';
 -- ---------------------------------------------------------------------
