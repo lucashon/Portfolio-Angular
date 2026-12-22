@@ -43,9 +43,17 @@
   </div>
 
   <figure class="photo">
-    <div class="frame">
-      <img [src]="avatarFailed() ? 'assets/perfil.png' : p.avatar" (error)="avatarFailed.set(true)"
-        [alt]="'Foto de ' + p.name" width="360" height="450" loading="eager">
+    <!-- passa o mouse (ou toca no celular): o card gira e mostra o verso com a logo -->
+    <div class="frame" [class.spin]="spinning()" (mouseenter)="spin()" (click)="spin()">
+      <div class="card" (animationend)="spinning.set(false)">
+        <img class="face" [src]="avatarFailed() ? 'assets/perfil.webp' : p.avatar" (error)="avatarFailed.set(true)"
+          [alt]="'Foto de ' + p.name" width="360" height="450" loading="eager">
+        <div class="face back" aria-hidden="true">
+          <img src="icons/logo-mark.png" alt="" width="120" height="120">
+          <span>&lt;lucas-honorio /&gt;</span>
+        </div>
+        <span class="shine" aria-hidden="true"></span>
+      </div>
       <span class="corner tl" aria-hidden="true"></span>
       <span class="corner br" aria-hidden="true"></span>
     </div>

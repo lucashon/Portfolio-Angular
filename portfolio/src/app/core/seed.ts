@@ -23,7 +23,7 @@ export const SEED: IContent = {
 e já participei da migração de produtos para a nuvem (GCP). Cursando o 4º período de Sistemas de Informação no IFAL e
 técnico em Informática para Internet pelo SESI SENAI, com um carinho especial por projetos de acessibilidade e impacto social.`,
     location: 'Maceió, Alagoas · Brasil',
-    avatar: 'https://github.com/lucashon.png?size=600',
+    avatar: 'assets/perfil.webp',
     cv: 'cv.pdf',
     linkedin: 'https://www.linkedin.com/in/lucas-honorio-40a624295/',
     contacts: [

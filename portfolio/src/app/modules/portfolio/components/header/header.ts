@@ -16,6 +16,14 @@ export class Header {
   public profile = inject(ContentService).profile;
 
   public avatarFailed = signal(false);
+  public spinning = signal(false);
+
+  /** Dispara o giro do card; ignora enquanto um giro ainda está acontecendo. */
+  public spin() {
+    if (this.spinning()) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.spinning.set(true);
+  }
   public typed = signal('');
 
   constructor() {
