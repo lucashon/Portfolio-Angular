@@ -13,11 +13,8 @@ import { UploadField } from '../shared/upload-field';
         <input class="adm-input" [(ngModel)]="draft.name" /></label>
       <label class="adm-field"><span>localização</span>
         <input class="adm-input" [(ngModel)]="draft.location" /></label>
-      <label class="adm-field"><span>cargo</span>
+      <label class="adm-field full"><span>cargo</span>
         <input class="adm-input" [(ngModel)]="draft.role" /></label>
-      <label class="adm-field"><span>complemento do cargo</span>
-        <input class="adm-input" [(ngModel)]="draft.company" placeholder="no SENAI" /></label>
-
       <label class="adm-field full"><span>palavras digitadas no topo (separadas por vírgula)</span>
         <input class="adm-input" [ngModel]="draft.typed.join(', ')" [ngModelOptions]="{ updateOn: 'blur' }"
           (ngModelChange)="draft.typed = split($event)" /></label>

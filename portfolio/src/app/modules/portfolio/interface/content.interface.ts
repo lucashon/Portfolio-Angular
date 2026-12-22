@@ -11,7 +11,6 @@ export interface IContact {
 export interface IProfile {
   name: string;
   role: string;
-  company: string;
   typed: string[]; // palavras que o hero "digita" em sequência
   bio: string;
   location: string;

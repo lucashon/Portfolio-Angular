@@ -17,7 +17,6 @@ export const SEED: IContent = {
   profile: {
     name: 'Lucas Honório',
     role: 'Desenvolvedor Full Stack',
-    company: 'no SENAI',
     typed: ['APIs REST', 'Node.js', 'NestJS', 'Angular', 'React', 'Laravel', '.NET'],
     bio: `Desenvolvedor full stack com foco em back-end e integrações: construo e consumo APIs REST, cuido de fluxos de dados
 e já participei da migração de produtos para a nuvem (GCP). Cursando o 4º período de Sistemas de Informação no IFAL e

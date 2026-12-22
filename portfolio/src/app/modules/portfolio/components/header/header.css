@@ -163,7 +163,6 @@ nav .btn {
 
 .frame {
   position: relative;
-  perspective: 1100px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 
@@ -195,11 +194,15 @@ nav .btn {
   }
 
   /* ---- giro ---- */
+  /* 3D só durante o giro: parado, a foto é uma imagem comum e fica nítida */
   &.spin {
+    perspective: 1100px;
+
     &::before {
       animation: frame-glow 1.4s var(--ease);
     }
     .card {
+      transform-style: preserve-3d;
       animation: card-spin 1.4s cubic-bezier(0.65, 0, 0.35, 1);
     }
     .shine {
@@ -213,7 +216,6 @@ nav .btn {
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
-  transform-style: preserve-3d;
   transition: transform 0.5s var(--ease);
 }
 
