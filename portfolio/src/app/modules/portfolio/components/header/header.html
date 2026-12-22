@@ -28,7 +28,7 @@
         }
       </div>
 
-      <ul class="contacts" aria-label="Contatos">
+      <ul class="contacts" role="list" aria-label="Contatos">
         @for (item of p.contacts; track item.label) {
           <li>
             <a class="btn btn-secondary" [href]="item.href" target="_blank" rel="noopener"

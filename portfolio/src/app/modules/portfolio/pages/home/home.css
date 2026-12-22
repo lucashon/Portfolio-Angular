@@ -54,7 +54,7 @@ h2 {
   display: inline-block;
   margin-top: 32px;
   font: 500 clamp(18px, 2.6vw, 26px) var(--font-mono);
-  color: var(--primary);
+  color: var(--primary-text);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.35s var(--ease);
   word-break: break-all;
@@ -96,5 +96,5 @@ h2 {
 
 .build::before {
   content: '● ';
-  color: var(--primary);
+  color: var(--primary-text);
 }

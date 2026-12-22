@@ -34,7 +34,7 @@ import { ToastService } from '../core/toast.service';
       animation: in 0.3s var(--ease);
     }
     .success { border-left-color: var(--primary); }
-    .success .icon { color: var(--primary); }
+    .success .icon { color: var(--primary-text); }
     .error { border-left-color: var(--danger); }
     .error .icon { color: var(--danger); }
     .info .icon { color: var(--info); }

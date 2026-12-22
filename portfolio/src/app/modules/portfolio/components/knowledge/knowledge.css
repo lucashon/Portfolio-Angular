@@ -19,7 +19,7 @@ h3 {
   span {
     font-family: var(--font-mono);
     letter-spacing: 0;
-    color: var(--primary);
+    color: var(--primary-text);
   }
 }
 

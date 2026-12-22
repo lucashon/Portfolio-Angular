@@ -12,6 +12,7 @@
   --primary-hover: #1fc965;
   --primary-soft: rgba(21, 178, 85, 0.12);
   --primary-rgb: 21, 178, 85;
+  --primary-text: #15B255; /* verde usado em texto */
   --on-primary: #08130c; /* texto sobre botões verdes */
 
   /* superfícies (do fundo para cima) */
@@ -45,12 +46,17 @@
 @mixin light-tokens {
   color-scheme: light;
 
-  /* verde um pouco mais escuro: o #15B255 sobre branco não passa no contraste de texto */
-  --primary: #0e8a43;
-  --primary-hover: #0b7538;
-  --primary-soft: rgba(14, 138, 67, 0.1);
-  --primary-rgb: 14, 138, 67;
-  --on-primary: #ffffff;
+  /*
+   * Verde vivo da marca em botões, bordas e brilhos (com texto escuro por cima,
+   * como no tema escuro). Em texto pequeno sobre branco ele some, então o texto
+   * usa um verde mais fechado (--primary-text).
+   */
+  --primary: #13b553;
+  --primary-hover: #10a04a;
+  --primary-soft: rgba(19, 181, 83, 0.14);
+  --primary-rgb: 19, 181, 83;
+  --primary-text: #08803c;
+  --on-primary: #04230f;
 
   --bg: #f6f7f9;
   --surface-1: #ffffff;

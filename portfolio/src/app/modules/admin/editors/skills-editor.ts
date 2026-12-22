@@ -44,7 +44,7 @@ import { SaveBar } from '../shared/save-bar';
   `,
   styles: `
     .tip { margin-bottom: 16px; font-size: 13px; }
-    .tip a { color: var(--primary); }
+    .tip a { color: var(--primary-text); }
     .tip code { font: 12px var(--font-mono); color: var(--text-1); }
     .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
     .head, .item { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }

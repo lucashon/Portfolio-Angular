@@ -35,7 +35,7 @@ nav {
 }
 
 .prompt {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 .caret {
@@ -73,7 +73,7 @@ li a {
     color: var(--text-1);
 
     .num {
-      color: var(--primary);
+      color: var(--primary-text);
     }
   }
 }
@@ -105,7 +105,7 @@ li a {
   }
 
   &:hover {
-    color: var(--primary);
+    color: var(--primary-text);
     border-color: var(--line-strong);
     background: var(--surface-2);
   }

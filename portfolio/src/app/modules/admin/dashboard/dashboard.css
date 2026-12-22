@@ -25,7 +25,7 @@
   font: 500 14px var(--font-mono);
 
   span {
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   i {
@@ -75,7 +75,7 @@ nav {
       background: var(--surface-3);
 
       .material-icons {
-        color: var(--primary);
+        color: var(--primary-text);
       }
     }
   }
@@ -97,7 +97,7 @@ nav {
   }
 
   &.live {
-    color: var(--primary);
+    color: var(--primary-text);
   }
 }
 
@@ -134,7 +134,7 @@ header {
 
   b {
     font-weight: 500;
-    color: var(--primary);
+    color: var(--primary-text);
   }
 }
 
