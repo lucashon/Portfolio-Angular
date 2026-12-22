@@ -100,7 +100,7 @@ textarea.adm-input {
   }
 
   &.danger:hover {
-    color: #ff6b6b;
+    color: var(--danger);
     border-color: rgba(255, 107, 107, 0.5);
   }
 
@@ -138,13 +138,13 @@ textarea.adm-input {
     color: var(--text-3);
 
     &.dirty {
-      color: #f5c451;
+      color: var(--warning);
     }
     &.ok {
       color: var(--primary);
     }
     &.err {
-      color: #ff6b6b;
+      color: var(--danger);
     }
   }
 }

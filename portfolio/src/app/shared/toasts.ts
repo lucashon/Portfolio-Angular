@@ -30,14 +30,14 @@ import { ToastService } from '../core/toast.service';
     .toast {
       display: flex; align-items: flex-start; gap: 12px; padding: 14px 12px 14px 16px;
       background: var(--surface-2); border: 1px solid var(--line-strong); border-left-width: 3px;
-      border-radius: var(--radius-sm); box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.8);
+      border-radius: var(--radius-sm); box-shadow: 0 18px 50px -12px var(--shadow);
       animation: in 0.3s var(--ease);
     }
     .success { border-left-color: var(--primary); }
     .success .icon { color: var(--primary); }
-    .error { border-left-color: #ff6b6b; }
-    .error .icon { color: #ff6b6b; }
-    .info .icon { color: #6bb6ff; }
+    .error { border-left-color: var(--danger); }
+    .error .icon { color: var(--danger); }
+    .info .icon { color: var(--info); }
     .icon { font-size: 20px; }
     .text { display: grid; gap: 2px; flex: 1; min-width: 0; }
     b { font-size: 14px; font-weight: 500; color: var(--text-1); }

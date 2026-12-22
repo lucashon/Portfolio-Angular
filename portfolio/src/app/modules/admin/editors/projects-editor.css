@@ -40,7 +40,7 @@ li {
 
   &.on {
     background: var(--surface-1);
-    border-color: rgba(21, 178, 85, 0.5);
+    border-color: rgba(var(--primary-rgb), 0.5);
   }
 }
 
@@ -124,7 +124,7 @@ li {
 
 .danger {
   margin-top: 12px;
-  color: #ff8b8b;
+  color: var(--danger-text);
 
   &:hover {
     border-color: rgba(255, 107, 107, 0.5) !important;

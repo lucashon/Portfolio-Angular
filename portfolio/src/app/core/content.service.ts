@@ -23,17 +23,24 @@ export class ContentService {
   public education = computed(() => this.content().education);
   public projects = computed(() => this.content().projects);
 
-  /** Carrega do Supabase; em caso de erro ou demora, segue com o SEED. */
+  /**
+   * Carrega do Supabase. Se demorar mais que `timeoutMs`, o site abre com o SEED,
+   * mas os dados do banco são aplicados assim que chegarem (rede lenta no celular
+   * não pode deixar o conteúdo antigo na tela).
+   */
   public async load(timeoutMs = 3000): Promise<void> {
+    const timeout = new Promise<void>((resolve) => setTimeout(resolve, timeoutMs));
+    const fetch = this.fetchAndApply().catch((e) => console.warn('[content] usando dados locais:', e));
+    await Promise.race([fetch, timeout]);
+  }
+
+  private async fetchAndApply(): Promise<void> {
     const client = await this.supabase.client();
     if (!client) return;
 
-    const query = client.from('content').select('id, data');
-    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs));
-    const result = await Promise.race([query, timeout]);
-
-    if (!result || result.error || !result.data) {
-      if (result?.error) console.warn('[content] usando dados locais:', result.error.message);
+    const result = await client.from('content').select('id, data');
+    if (result.error || !result.data) {
+      if (result.error) console.warn('[content] usando dados locais:', result.error.message);
       return;
     }
 

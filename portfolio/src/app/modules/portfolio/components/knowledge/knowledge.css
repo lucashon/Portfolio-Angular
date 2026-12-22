@@ -42,8 +42,8 @@ li {
 
     .icon {
       box-shadow:
-        inset 0 0 0 1px rgba(21, 178, 85, 0.6),
-        0 0 18px -4px rgba(21, 178, 85, 0.5);
+        inset 0 0 0 1px rgba(var(--primary-rgb), 0.6),
+        0 0 18px -4px rgba(var(--primary-rgb), 0.5);
     }
 
     img {

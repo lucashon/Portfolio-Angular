@@ -1,25 +1,84 @@
-:root {
-  /* ---- marca ---- */
+/*
+ * Tema: escuro é o padrão. O claro entra quando
+ *  - o aparelho está em modo claro e a pessoa não escolheu nada (data-theme ausente), ou
+ *  - a pessoa escolheu "claro" no botão da navbar (data-theme="light").
+ * Os tokens de cor ficam nos mixins abaixo para não repetir os valores.
+ */
+
+@mixin dark-tokens {
+  color-scheme: dark;
+
   --primary: #15B255;
   --primary-hover: #1fc965;
   --primary-soft: rgba(21, 178, 85, 0.12);
+  --primary-rgb: 21, 178, 85;
+  --on-primary: #08130c; /* texto sobre botões verdes */
 
-  /* ---- superfícies (do fundo para cima) ---- */
+  /* superfícies (do fundo para cima) */
   --bg: #0f0f17;
   --surface-1: #15151f;
   --surface-2: #1b1b27;
   --surface-3: #242432;
 
-  /* ---- texto ---- */
+  /* texto */
   --text-1: #ececf1; /* títulos e conteúdo principal */
   --text-2: #a7a7b2; /* parágrafos */
   --text-3: #74747f; /* rótulos, metadados */
 
-  /* ---- linhas ---- */
+  /* linhas */
   --line: rgba(255, 255, 255, 0.07);
   --line-strong: rgba(255, 255, 255, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.04); /* grade de fundo */
 
-  /* ---- forma e ritmo ---- */
+  /* camadas */
+  --nav-bg: rgba(15, 15, 23, 0.78);
+  --overlay: rgba(6, 6, 10, 0.72);
+  --shadow: rgba(0, 0, 0, 0.85);
+
+  /* estados */
+  --danger: #ff6b6b;
+  --danger-text: #ffb4b4;
+  --warning: #f5c451;
+  --info: #6bb6ff;
+}
+
+@mixin light-tokens {
+  color-scheme: light;
+
+  /* verde um pouco mais escuro: o #15B255 sobre branco não passa no contraste de texto */
+  --primary: #0e8a43;
+  --primary-hover: #0b7538;
+  --primary-soft: rgba(14, 138, 67, 0.1);
+  --primary-rgb: 14, 138, 67;
+  --on-primary: #ffffff;
+
+  --bg: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f3;
+  --surface-3: #e3e6eb;
+
+  --text-1: #14141c;
+  --text-2: #4a4a57;
+  --text-3: #6e6e7b;
+
+  --line: rgba(15, 15, 30, 0.09);
+  --line-strong: rgba(15, 15, 30, 0.18);
+  --grid-line: rgba(15, 15, 30, 0.05);
+
+  --nav-bg: rgba(246, 247, 249, 0.82);
+  --overlay: rgba(20, 20, 30, 0.45);
+  --shadow: rgba(20, 20, 40, 0.18);
+
+  --danger: #c62828;
+  --danger-text: #b3261e;
+  --warning: #9a6700;
+  --info: #1565c0;
+}
+
+:root {
+  @include dark-tokens;
+
+  /* forma e ritmo */
   --radius-sm: 6px;
   --radius: 12px;
   --section-gap: 112px;
@@ -32,6 +91,25 @@
   --withe: var(--text-1);
   --black: var(--bg);
   --grey: var(--text-2);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    @include light-tokens;
+  }
+}
+
+:root[data-theme='light'] {
+  @include light-tokens;
+}
+
+/* troca suave entre temas, sem animar o carregamento da página */
+:root.theme-anim,
+:root.theme-anim * {
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease) !important;
 }
 
 @media (max-width: 700px) {

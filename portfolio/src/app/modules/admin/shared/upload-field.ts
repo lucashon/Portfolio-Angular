@@ -29,7 +29,7 @@ import { optimizeImage } from '../../../core/image';
   styles: `
     .row { display: flex; gap: 8px; align-items: center; }
     img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: var(--surface-3); flex-shrink: 0; }
-    .err { color: #ff6b6b; }
+    .err { color: var(--danger); }
   `,
 })
 export class UploadField {

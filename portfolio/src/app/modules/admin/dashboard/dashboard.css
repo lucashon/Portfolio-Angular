@@ -90,7 +90,7 @@ nav {
 
 .source {
   font: 11px var(--font-mono);
-  color: #f5c451;
+  color: var(--warning);
 
   &::before {
     content: '● ';

@@ -33,7 +33,7 @@ footer {
     width: 900px;
     height: 480px;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(21, 178, 85, 0.16), transparent);
+    background: radial-gradient(closest-side, rgba(var(--primary-rgb), 0.16), transparent);
     pointer-events: none;
   }
 }

@@ -20,7 +20,7 @@
 
   /* ação principal: a única com verde cheio */
   &.btn-primary {
-    color: #08130c;
+    color: var(--on-primary);
     background-color: var(--primary);
     border: 1px solid var(--primary);
 
@@ -42,11 +42,11 @@
       box-shadow 0.3s var(--ease);
 
     &:hover {
-      background-color: rgba(21, 178, 85, 0.07);
-      border-color: rgba(21, 178, 85, 0.7);
+      background-color: rgba(var(--primary-rgb), 0.07);
+      border-color: rgba(var(--primary-rgb), 0.7);
       box-shadow:
-        0 0 0 3px rgba(21, 178, 85, 0.08),
-        0 8px 24px -10px rgba(21, 178, 85, 0.55);
+        0 0 0 3px rgba(var(--primary-rgb), 0.08),
+        0 8px 24px -10px rgba(var(--primary-rgb), 0.55);
 
       .btn-icon {
         background-color: var(--primary);

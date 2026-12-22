@@ -12,6 +12,10 @@
       </li>
     }
   </ul>
+
+  <button type="button" class="theme" (click)="theme.cycle()" [attr.aria-label]="themeUi().label" [title]="themeUi().label">
+    <span class="material-icons" aria-hidden="true">{{ themeUi().icon }}</span>
+  </button>
 </nav>
 
 <div class="progress" aria-hidden="true"><span [style.transform]="'scaleX(' + progress() / 100 + ')'"></span></div>

@@ -9,7 +9,7 @@ dialog {
   overflow: visible;
 
   &::backdrop {
-    background: rgba(6, 6, 10, 0.72);
+    background: var(--overlay);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     animation: fade 0.25s var(--ease);
@@ -28,8 +28,8 @@ dialog {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   box-shadow:
-    0 0 0 1px rgba(21, 178, 85, 0.08),
-    0 40px 120px -30px rgba(0, 0, 0, 0.9);
+    0 0 0 1px rgba(var(--primary-rgb), 0.08),
+    0 40px 120px -30px var(--shadow);
   overflow: hidden;
 }
 
@@ -57,7 +57,7 @@ dialog {
 
   i:first-child {
     background: var(--primary);
-    box-shadow: 0 0 8px rgba(21, 178, 85, 0.6);
+    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.6);
   }
 }
 
@@ -283,7 +283,7 @@ dd {
   margin-top: 16px;
 
   .btn-primary .btn-icon {
-    background-color: #08130c;
+    background-color: var(--on-primary);
   }
 }
 

@@ -5,9 +5,9 @@ main {
   padding: 24px;
   box-sizing: border-box;
   background:
-    radial-gradient(500px circle at 50% 30%, rgba(21, 178, 85, 0.12), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(500px circle at 50% 30%, rgba(var(--primary-rgb), 0.12), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--bg);
 }
 
@@ -16,7 +16,7 @@ main {
   background: var(--surface-1);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 40px 100px -40px var(--shadow);
   overflow: hidden;
 }
 
@@ -65,7 +65,7 @@ h1 {
 .alert {
   padding: 10px 12px;
   font-size: 13px;
-  color: #ffb4b4;
+  color: var(--danger-text);
   background: rgba(255, 107, 107, 0.08);
   border: 1px solid rgba(255, 107, 107, 0.3);
   border-radius: var(--radius-sm);

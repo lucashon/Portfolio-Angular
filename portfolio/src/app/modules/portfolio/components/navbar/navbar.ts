@@ -1,4 +1,11 @@
-import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ThemeService } from '../../../../core/theme.service';
+
+const THEME_UI = {
+  system: { icon: 'brightness_auto', label: 'Tema automático, igual ao do aparelho. Tocar para usar o claro' },
+  light: { icon: 'light_mode', label: 'Tema claro. Tocar para usar o escuro' },
+  dark: { icon: 'dark_mode', label: 'Tema escuro. Tocar para voltar ao automático' },
+};
 
 @Component({
   selector: 'app-navbar',
@@ -16,6 +23,9 @@ export class Navbar {
     { id: 'projetos', label: 'projetos' },
     { id: 'contato', label: 'contato' },
   ];
+
+  public theme = inject(ThemeService);
+  public themeUi = computed(() => THEME_UI[this.theme.mode()]);
 
   public active = signal('');
   public scrolled = signal(false);
