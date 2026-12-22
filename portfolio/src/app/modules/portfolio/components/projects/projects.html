@@ -21,7 +21,7 @@
       <li class="card" (pointermove)="spot($event)" [style.--i]="i % 6">
         <figure class="cover">
           @if (item.cover) {
-            <img [src]="item.cover" [alt]="'Tela do projeto ' + item.title" width="800" height="500" loading="lazy">
+            <img [src]="asset(item.cover)" [alt]="'Tela do projeto ' + item.title" width="800" height="500" loading="lazy">
           } @else {
             <!-- capa gráfica para projetos sem interface -->
             <div class="graphic">

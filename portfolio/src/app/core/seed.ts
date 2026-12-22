@@ -2,6 +2,19 @@ import { IContent } from '../modules/portfolio/interface/content.interface';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
 
+/**
+ * Versão das imagens de assets/. Até 21/12/2026 o site mandava o navegador guardar
+ * essas imagens por 7 dias; mudar o número força quem já visitou a baixar de novo.
+ * Troque (3, 4…) só se uma imagem for substituída mantendo o mesmo nome.
+ */
+const ASSET_VERSION = '2';
+
+/** Endereço de uma imagem: em assets/ ganha ?v=… para escapar de cache antigo. */
+export function assetUrl(path?: string): string {
+  if (!path) return '';
+  return path.startsWith('assets/') ? `${path}${path.includes('?') ? '&' : '?'}v=${ASSET_VERSION}` : path;
+}
+
 /** Aceita caminho curto do devicon ('java/java-original.svg'), asset local ou URL completa. */
 export function resolveIcon(path: string): string {
   if (!path) return '';

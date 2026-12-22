@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../../../../core/content.service';
-import { resolveIcon } from '../../../../core/seed';
+import { assetUrl, resolveIcon } from '../../../../core/seed';
 import { IProject } from '../../interface/project.interface';
 import { ProjectDetail } from '../project-detail/project-detail';
 
@@ -23,6 +23,7 @@ export class Projects {
   public selected = signal<number | null>(null); // índice em `filtered`
   public readonly visibleTags = VISIBLE_TAGS;
   public icon = resolveIcon;
+  public asset = assetUrl;
 
   /** Abas de filtro, com a contagem de cada categoria. */
   public categories = computed(() => {

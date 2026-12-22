@@ -8,7 +8,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { resolveIcon } from '../../../../core/seed';
+import { assetUrl, resolveIcon } from '../../../../core/seed';
 import { IProject } from '../../interface/project.interface';
 
 /** Ficha técnica de um projeto, num <dialog> nativo (Esc, foco e backdrop de graça). */
@@ -27,6 +27,7 @@ export class ProjectDetail {
 
   private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   public icon = resolveIcon;
+  public asset = assetUrl;
 
   constructor() {
     const destroyRef = inject(DestroyRef);

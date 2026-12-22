@@ -26,7 +26,7 @@
     @for (item of [p]; track item.title) {
       <div class="scroll">
         @if (item.cover) {
-          <img class="shot" [src]="item.cover" [alt]="'Tela do projeto ' + item.title" width="800" height="500">
+          <img class="shot" [src]="asset(item.cover)" [alt]="'Tela do projeto ' + item.title" width="800" height="500">
         }
 
         <div class="content">
