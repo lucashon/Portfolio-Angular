@@ -22,7 +22,8 @@ import { UploadField } from '../shared/upload-field';
       <label class="adm-field full"><span>bio</span>
         <textarea class="adm-input" rows="5" [(ngModel)]="draft.bio"></textarea></label>
 
-      <adm-upload-field class="full" label="foto" folder="avatar" [(value)]="draft.avatar" />
+      <adm-upload-field class="full" label="foto (formato 4:5 da moldura; ao enviar você escolhe o enquadramento)" folder="avatar"
+        [aspect]="4 / 5" [outputWidth]="1200" [(value)]="draft.avatar" />
       <adm-upload-field class="full" label="currículo (PDF)" folder="cv" accept="application/pdf" [preview]="false" [(value)]="draft.cv" />
 
       <label class="adm-field full"><span>linkedin</span>

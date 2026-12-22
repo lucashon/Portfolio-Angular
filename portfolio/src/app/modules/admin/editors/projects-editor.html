@@ -59,7 +59,7 @@
           <option value="Em produção"></option>
         </datalist>
 
-        <adm-upload-field class="full" label="capa (print 16:10, ideal 800×500)" folder="projects"
+        <adm-upload-field class="full" label="capa (formato 16:10 do card; ao enviar você escolhe o enquadramento)" folder="projects" [aspect]="16 / 10"
           [value]="p.cover ?? ''" (valueChange)="setOptional(p, 'cover', $event)" />
 
         <adm-upload-field class="full" label="ícone da tecnologia principal" folder="icons"
