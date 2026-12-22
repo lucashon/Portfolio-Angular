@@ -27,7 +27,8 @@ import { optimizeImage } from '../../../core/image';
     </div>
   `,
   styles: `
-    .row { display: flex; gap: 8px; align-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row .adm-input { flex: 1 1 180px; min-width: 0; }
     img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; background: var(--surface-3); flex-shrink: 0; }
     .err { color: var(--danger); }
   `,

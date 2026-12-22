@@ -24,6 +24,16 @@ export class ContentService {
   public projects = computed(() => this.content().projects);
 
   /**
+   * Projetos que existem no código (seed) mas ainda não estão no banco, comparando
+   * pelo repositório. Serve para levar ao ar um projeto novo sem redigitar no admin.
+   */
+  public newSeedProjects = computed(() => {
+    if (this.source() !== 'supabase' || this.missing().includes('projects')) return [];
+    const known = new Set(this.content().projects.map((p) => p.repo.toLowerCase()));
+    return SEED.projects.filter((p) => !known.has(p.repo.toLowerCase()));
+  });
+
+  /**
    * Carrega do Supabase. Se demorar mais que `timeoutMs`, o site abre com o SEED,
    * mas os dados do banco são aplicados assim que chegarem (rede lenta no celular
    * não pode deixar o conteúdo antigo na tela).

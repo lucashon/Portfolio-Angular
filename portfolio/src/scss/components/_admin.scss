@@ -148,3 +148,45 @@ textarea.adm-input {
     }
   }
 }
+
+/* ---------- celular ---------- */
+@media (max-width: 700px) {
+  /* 16px evita o zoom automático do iPhone ao tocar no campo */
+  .adm-input {
+    font-size: 16px;
+  }
+
+  .adm-card {
+    padding: 14px;
+  }
+
+  .adm-grid {
+    gap: 14px;
+  }
+
+  /* barra de salvar colada no rodapé, com fundo sólido e botões grandes */
+  .adm-savebar {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px -14px 0;
+    padding: 10px 14px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface-1);
+    border-top: 1px solid var(--line);
+
+    .status {
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+      padding-block: 11px;
+    }
+  }
+
+  /* botões de ícone com área de toque confortável */
+  .adm-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+}

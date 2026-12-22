@@ -144,28 +144,94 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+/*
+ * Celular: a barra lateral vira uma barra no topo, fixa ao rolar.
+ *   linha 1: ~/admin ............ [Ver site] [Sair]
+ *   linha 2: abas (rolam para o lado dentro da própria faixa)
+ *   linha 3: status do banco e botões de publicar, só quando existem
+ */
 @media (max-width: 800px) {
   .shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .side {
-    position: static;
+    position: sticky;
+    z-index: 20;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
     height: auto;
-    gap: 14px;
+    padding: 10px 12px 8px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  nav {
-    display: flex;
-    overflow-x: auto;
+  .brand {
+    flex: 1;
+    order: 1;
+    padding: 0 4px;
+  }
 
-    button {
-      flex-shrink: 0;
+  .foot {
+    display: contents;
+  }
+
+  .row {
+    order: 2;
+
+    .btn {
+      flex: none;
+      padding: 7px 12px;
     }
   }
 
+  nav {
+    order: 3;
+    display: flex;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    button {
+      flex-shrink: 0;
+      padding: 8px 10px;
+    }
+  }
+
+  .source {
+    order: 4;
+    flex: 1;
+  }
+
+  .foot > .btn {
+    order: 5;
+  }
+
+  .user {
+    display: none;
+  }
+
   main {
-    padding: 24px 16px 0;
+    padding: 18px 14px 0;
+  }
+
+  header {
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 22px;
   }
 }
 

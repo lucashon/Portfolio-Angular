@@ -60,6 +60,9 @@
             <a [href]="github(item.repo)" target="_blank" rel="noopener" [attr.aria-label]="'Repositório de ' + item.title">
               <span class="btn-icon" aria-hidden="true" style="--icon: url(assets/icons/github.svg)"></span>
             </a>
+            @if (item.figma) {
+              <a [href]="item.figma" target="_blank" rel="noopener" class="demo">figma <span aria-hidden="true">↗</span></a>
+            }
             @if (item.demo) {
               <a [href]="item.demo" target="_blank" rel="noopener" class="demo">online <span aria-hidden="true">↗</span></a>
             }

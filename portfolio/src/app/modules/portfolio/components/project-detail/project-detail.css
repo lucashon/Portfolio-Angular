@@ -365,3 +365,11 @@ dd {
     transform: translateX(10px);
   }
 }
+
+/* logo do Figma colorida sobre o botão verde: fundo branco para não brigar com o verde */
+.actions .figma {
+  flex: none;
+  padding: 2px;
+  background: #fff;
+  border-radius: 4px;
+}

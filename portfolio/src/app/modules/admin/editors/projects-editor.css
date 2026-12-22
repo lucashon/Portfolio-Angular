@@ -150,4 +150,9 @@ li {
   ol {
     max-height: 260px;
   }
+
+  /* o formulário não fica escondido atrás da barra fixa do topo */
+  .form {
+    scroll-margin-top: 130px;
+  }
 }

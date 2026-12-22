@@ -6,7 +6,7 @@
     <ol>
       @for (p of draft; track $index; let i = $index, first = $first, last = $last) {
         <li [class.on]="selected() === i">
-          <button type="button" class="pick" (click)="selected.set(i)">
+          <button type="button" class="pick" (click)="pick(i)">
             @if (p.cover) {
               <img [src]="p.cover" alt="" />
             } @else {
@@ -28,7 +28,7 @@
 
   <!-- formulário do projeto selecionado -->
   @if (current; as p) {
-    <section class="form">
+    <section class="form" id="adm-project-form">
       <div class="adm-card adm-grid">
         <label class="adm-field"><span>título</span>
           <input class="adm-input" [(ngModel)]="p.title" /></label>
@@ -41,6 +41,9 @@
 
         <label class="adm-field"><span>repositório no GitHub (só o nome)</span>
           <input class="adm-input" [(ngModel)]="p.repo" placeholder="meu-projeto" /></label>
+
+        <label class="adm-field"><span>link do Figma (opcional, projetos de UX)</span>
+          <input class="adm-input" [ngModel]="p.figma ?? ''" (ngModelChange)="setOptional(p, 'figma', $event)" placeholder="https://www.figma.com/design/…" /></label>
 
         <label class="adm-field"><span>link online (opcional)</span>
           <input class="adm-input" [ngModel]="p.demo ?? ''" (ngModelChange)="setOptional(p, 'demo', $event)" placeholder="https://…" /></label>

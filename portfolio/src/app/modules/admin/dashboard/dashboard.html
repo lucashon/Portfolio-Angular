@@ -21,6 +21,12 @@
           {{ publishing() ? 'Publicando…' : 'Publicar dados iniciais' }}
         </button>
       }
+      @if (content.newSeedProjects().length; as n) {
+        <button type="button" class="btn btn-primary btn-sm" [disabled]="publishing()" (click)="importProjects()"
+          [title]="'Novos no código: ' + newProjectNames()">
+          {{ publishing() ? 'Adicionando…' : 'Adicionar ' + n + ' projeto(s) novo(s)' }}
+        </button>
+      }
       <p class="user" [title]="email()">{{ email() }}</p>
       <div class="row">
         <a routerLink="/" target="_blank" class="btn btn-ghost btn-sm">Ver site ↗</a>

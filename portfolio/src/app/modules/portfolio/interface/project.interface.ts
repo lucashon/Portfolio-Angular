@@ -12,6 +12,7 @@ export interface IProject {
   context: string; // categoria: Full stack, Front-end, Banco de dados...
   tags: string[];
   demo?: string; // link do projeto publicado
+  figma?: string; // link do arquivo/protótipo no Figma (projetos de UX/UI)
   year?: string;
   status?: string; // Concluído, Em desenvolvimento...
   highlights?: string[]; // pontos fortes, um por linha

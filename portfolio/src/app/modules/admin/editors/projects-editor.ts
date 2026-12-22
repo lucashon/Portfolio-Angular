@@ -22,6 +22,14 @@ export class ProjectsEditor extends EditorBase<'projects'> {
     this.init();
   }
 
+  /** Seleciona o projeto; no celular (lista em cima do formulário) rola até o formulário. */
+  public pick(i: number) {
+    this.selected.set(i);
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      setTimeout(() => document.getElementById('adm-project-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
+
   public get current(): IProject | undefined {
     return this.draft[this.selected()];
   }
@@ -89,7 +97,7 @@ export class ProjectsEditor extends EditorBase<'projects'> {
   }
 
   /** Campos opcionais vazios saem do objeto, para o JSON ficar limpo. */
-  public setOptional(p: IProject, field: 'cover' | 'demo' | 'year' | 'status', value: string) {
+  public setOptional(p: IProject, field: 'cover' | 'demo' | 'figma' | 'year' | 'status', value: string) {
     if (value.trim()) p[field] = value.trim();
     else delete p[field];
   }

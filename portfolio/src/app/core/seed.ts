@@ -145,6 +145,32 @@ técnico em Informática para Internet pelo SESI SENAI, com um carinho especial 
       ],
     },
     {
+      title: 'Redesign Detran-AL',
+      repo: 'redesign-detran-al',
+      tech: 'figma/figma-original.svg',
+      cover: 'assets/projects/detran.webp',
+      figma: 'https://www.figma.com/design/N6ZzrnTeH0xgkDufw7qkE3/NOVO-DETRAN',
+      context: 'UX/UI',
+      year: '2026',
+      status: 'Conceitual · não oficial',
+      description:
+        'Redesign conceitual (não oficial) do site do Detran de Alagoas, pensado a partir da situação do cidadão e não dos menus. Três personas com fluxos completos de antes e depois: transferência e vistoria de veículo, renovação da CNH e a primeira habilitação pelo celular.',
+      tags: ['Figma', 'Personas', 'Fluxos de usuário', 'Prototipagem', 'Componentes', 'Acessibilidade', 'Mobile first'],
+      specs: [
+        { label: 'Ferramenta', value: 'Figma, com componentes e auto layout' },
+        { label: 'Método', value: 'Personas e fluxos de antes e depois' },
+        { label: 'Escopo', value: 'Página inicial e 3 fluxos completos (15 telas)' },
+        { label: 'Plataformas', value: 'Desktop e celular' },
+        { label: 'Acessibilidade', value: 'Alto contraste, ajuste de fonte e Libras' },
+      ],
+      highlights: [
+        'Página inicial organizada pela situação da pessoa, com busca e atalhos',
+        'Selos "100% online" e "Etapa presencial" antes de começar cada serviço',
+        'Renovação da CNH: de 8 campos para só confirmar o CEP, com dados do gov.br',
+        'Etapas visíveis e um quadro "Quanto vou gastar?" na 1ª CNH',
+      ],
+    },
+    {
       title: 'PDOF · Acessibilidade Urbana',
       repo: 'PDOF-oracle-Database',
       tech: 'oracle/oracle-original.svg',
