@@ -1,7 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ContentService } from '../../../core/content.service';
-import { SEED } from '../../../core/seed';
 import { SupabaseService } from '../../../core/supabase.service';
 import { ToastService } from '../../../core/toast.service';
 import { ContentKey } from '../../portfolio/interface/content.interface';
@@ -35,7 +34,6 @@ export class Dashboard {
   ];
   public tab = signal<Tab>('projects');
   public publishing = signal(false);
-  public newProjectNames = computed(() => this.content.newSeedProjects().map((p) => p.title).join(', '));
 
   public count(id: Tab): number | null {
     const data = this.content.content()[id as ContentKey];
@@ -57,30 +55,6 @@ export class Dashboard {
       this.toast.success('Tudo publicado', 'O site agora lê o conteúdo do banco.');
     } catch (e) {
       this.toast.error('Erro ao publicar', (e as Error).message);
-    } finally {
-      this.publishing.set(false);
-    }
-  }
-
-  /** Adiciona ao banco os projetos novos do código, na mesma posição em que estão no seed. */
-  public async importProjects() {
-    const novos = this.content.newSeedProjects();
-    const names = this.newProjectNames();
-    if (!confirm(`Adicionar ao site: ${names}?\n\nSe houver alterações não salvas na aba Projetos, salve antes.`)) return;
-    this.publishing.set(true);
-    try {
-      const current = [...this.content.projects()];
-      for (const p of novos) {
-        const seedIndex = SEED.projects.indexOf(p);
-        current.splice(Math.min(seedIndex, current.length), 0, structuredClone(p));
-      }
-      await this.content.save('projects', current);
-      this.toast.success(novos.length > 1 ? 'Projetos adicionados' : 'Projeto adicionado', names);
-      // recria o editor de projetos para ele mostrar a lista nova
-      this.tab.set('profile');
-      setTimeout(() => this.tab.set('projects'));
-    } catch (e) {
-      this.toast.error('Não foi possível adicionar', (e as Error).message);
     } finally {
       this.publishing.set(false);
     }

@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ContentKey, IContent } from '../modules/portfolio/interface/content.interface';
-import { SEED } from './seed';
+import { ADDITIONS, SEED } from './seed';
 import { SupabaseService } from './supabase.service';
 
 /**
@@ -22,16 +22,6 @@ export class ContentService {
   public experiences = computed(() => this.content().experiences);
   public education = computed(() => this.content().education);
   public projects = computed(() => this.content().projects);
-
-  /**
-   * Projetos que existem no código (seed) mas ainda não estão no banco, comparando
-   * pelo repositório. Serve para levar ao ar um projeto novo sem redigitar no admin.
-   */
-  public newSeedProjects = computed(() => {
-    if (this.source() !== 'supabase' || this.missing().includes('projects')) return [];
-    const known = new Set(this.content().projects.map((p) => p.repo.toLowerCase()));
-    return SEED.projects.filter((p) => !known.has(p.repo.toLowerCase()));
-  });
 
   /**
    * Carrega do Supabase. Se demorar mais que `timeoutMs`, o site abre com o SEED,
@@ -62,6 +52,7 @@ export class ContentService {
         saved.add(row.id);
       }
     }
+    applyAdditions(next, saved);
     this.content.set(next);
     this.source.set(saved.size ? 'supabase' : 'seed');
     this.missing.set((Object.keys(SEED) as ContentKey[]).filter((k) => !saved.has(k)));
@@ -80,6 +71,30 @@ export class ContentService {
     this.content.update((c) => ({ ...c, [key]: structuredClone(data) }));
     this.missing.update((list) => list.filter((k) => k !== key));
     this.source.set('supabase');
+  }
+}
+
+/** Acrescenta ao conteúdo vindo do banco as novidades do código que ainda não estão lá. */
+function applyAdditions(c: IContent, saved: Set<string>) {
+  if (saved.has('projects')) {
+    const repos = new Set(c.projects.map((p) => p.repo.toLowerCase()));
+    for (const repo of ADDITIONS.projects) {
+      const project = SEED.projects.find((p) => p.repo === repo);
+      if (!project || repos.has(repo.toLowerCase())) continue;
+      c.projects.splice(Math.min(SEED.projects.indexOf(project), c.projects.length), 0, structuredClone(project));
+    }
+  }
+
+  if (saved.has('skills')) {
+    for (const { group, item } of ADDITIONS.skills) {
+      const target = c.skills.find((g) => g.title === group);
+      if (!target) c.skills.push({ title: group, items: [structuredClone(item)] });
+      else if (!target.items.some((i) => i.alt === item.alt)) target.items.push(structuredClone(item));
+    }
+  }
+
+  if (saved.has('profile')) {
+    for (const word of ADDITIONS.typed) if (!c.profile.typed.includes(word)) c.profile.typed.push(word);
   }
 }
 

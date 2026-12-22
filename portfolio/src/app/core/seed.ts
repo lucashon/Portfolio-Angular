@@ -10,6 +10,21 @@ export function resolveIcon(path: string): string {
 }
 
 /**
+ * Novidades do código que devem aparecer mesmo com o banco já preenchido.
+ * Ao carregar, cada item é acrescentado se ainda não estiver no banco; quando a
+ * seção for salva no admin, ele passa a ficar gravado lá.
+ * Para remover um destes itens de vez, tire-o também desta lista (senão ele volta).
+ */
+export const ADDITIONS = {
+  /** repositórios de projetos do SEED (entram na mesma posição que têm no SEED) */
+  projects: ['redesign-detran-al'],
+  /** itens de conhecimento, pelo título do grupo */
+  skills: [{ group: 'DevOps, testes e ferramentas', item: { src: 'figma/figma-original.svg', alt: 'Figma (UX/UI)' } }],
+  /** palavras que giram no topo ("construindo com …") */
+  typed: ['Figma'],
+};
+
+/**
  * Conteúdo padrão do site. É usado quando o Supabase ainda não foi configurado
  * ou quando uma seção ainda não foi salva pelo painel admin.
  */
@@ -17,7 +32,7 @@ export const SEED: IContent = {
   profile: {
     name: 'Lucas Honório',
     role: 'Desenvolvedor Full Stack',
-    typed: ['APIs REST', 'Node.js', 'NestJS', 'Angular', 'React', 'Laravel', '.NET'],
+    typed: ['APIs REST', 'Node.js', 'NestJS', 'Angular', 'React', 'Laravel', '.NET', 'Figma'],
     bio: `Desenvolvedor full stack com foco em back-end e integrações: construo e consumo APIs REST, cuido de fluxos de dados
 e já participei da migração de produtos para a nuvem (GCP). Cursando o 4º período de Sistemas de Informação no IFAL e
 técnico em Informática para Internet pelo SESI SENAI, com um carinho especial por projetos de acessibilidade e impacto social.`,
@@ -75,6 +90,7 @@ técnico em Informática para Internet pelo SESI SENAI, com um carinho especial 
         { src: 'jasmine/jasmine-original.svg', alt: 'Jasmine' },
         { src: 'postman/postman-original.svg', alt: 'Postman / Insomnia' },
         { src: 'linux/linux-original.svg', alt: 'Linux' },
+        { src: 'figma/figma-original.svg', alt: 'Figma (UX/UI)' },
       ],
     },
   ],
